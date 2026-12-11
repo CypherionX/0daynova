@@ -1,0 +1,35 @@
+.news-hero { padding-block: 88px 63px; border-bottom: 1px solid var(--line); }
+.news-hero .eyebrow { margin-bottom: 22px; }
+.news-hero h1 { margin-bottom: 21px; font: 700 clamp(46px, 6vw, 70px)/1.04 var(--display); letter-spacing: -4px; }
+.news-hero h1 .serif-italic { color: #647a4c; }
+.news-intro { max-width: 630px; margin-bottom: 28px; color: #6f726b; font-size: 15px; line-height: 1.8; }
+.news-update { display: flex; align-items: center; gap: 12px; color: #898b83; font-size: 9px; letter-spacing: .7px; }
+.news-update time { color: #58664a; }
+.news-section { padding-block: 72px 95px; }
+.news-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 31px; }
+.news-heading .eyebrow { margin-bottom: 13px; }
+.news-heading h2 { margin: 0; font: 700 clamp(34px, 4vw, 45px)/1.08 var(--display); letter-spacing: -2.5px; }
+.news-heading-note { max-width: 320px; margin: 0 0 3px; color: #777a72; font-size: 12px; line-height: 1.7; }
+.news-list { border-top: 1px solid var(--line); }
+.news-card { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 28px; padding: 27px 4px 28px; border-bottom: 1px solid var(--line); }
+.news-card-meta { display: flex; flex-direction: column; gap: 9px; padding-top: 5px; }
+.news-source, .news-date { color: #85877f; font: 9px var(--mono); letter-spacing: .55px; }
+.news-source { color: #647a4c; text-transform: uppercase; }
+.news-card h3 { max-width: 760px; margin: 0 0 10px; font: 700 20px/1.35 var(--display); letter-spacing: -.55px; }
+.news-card h3 a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.news-card h3 a:hover, .news-original:hover { color: #669b2b; }
+.news-original { display: inline-flex; gap: 6px; align-items: center; font-size: 11px; font-weight: 700; text-decoration: none; }
+.news-attribution-note { display: flex; align-items: start; gap: 9px; margin: 24px 0 0; color: #85877f; font-size: 10px; line-height: 1.7; }
+.news-attribution-note span { color: #80a54b; }
+.news-empty { padding: 26px 4px; color: #74776f; font-size: 13px; }
+
+@media (max-width: 700px) {
+  .news-hero { padding-block: 65px 48px; }
+  .news-hero h1 { font-size: clamp(43px, 10vw, 61px); letter-spacing: -3px; }
+  .news-intro { font-size: 14px; }
+  .news-section { padding-block: 57px 70px; }
+  .news-heading { align-items: start; flex-direction: column; gap: 13px; }
+  .news-card { grid-template-columns: 1fr; gap: 10px; padding-block: 21px; }
+  .news-card-meta { flex-direction: row; flex-wrap: wrap; gap: 13px; }
+  .news-card h3 { font-size: 18px; }
+}
