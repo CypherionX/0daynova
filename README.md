@@ -17,12 +17,12 @@ Open `index.html` in a browser. The site has no build step or package dependenci
 
 ## Publish with Cloudflare Pages
 
-For the simplest dashboard workflow, upload the site as a **Direct Upload** project:
+To publish automatically when you push to GitHub:
 
-1. Put `index.html`, `styles.css`, and `script.js` in one folder.
-2. Sign in to Cloudflare and open **Workers & Pages**.
-3. Choose **Create application** → **Pages** → **Upload assets** (labels may change).
-4. Give the project a name, then upload the folder or a ZIP containing those files.
-5. Deploy. Cloudflare will provide a `*.pages.dev` address.
+1. In Cloudflare, open **Workers & Pages** and create a Pages application using **Connect to Git**.
+2. Authorize GitHub if prompted and select `CypherionX/0daynova`.
+3. Choose `main` as the production branch.
+4. Choose **None** for the framework preset, leave the build command blank, and set the output directory to `.`.
+5. Save and deploy. Cloudflare will provide a `*.pages.dev` address, and later pushes to `main` will trigger deployments.
 
-Direct Upload projects cannot later be converted to Git integration. If you want each GitHub push to publish automatically, create a Pages project with **Connect to Git** instead and select the repository. This static site needs no build command; set the build output directory to the project root (often `.`).
+If your existing Pages project was created with **Direct Upload**, it cannot be converted to Git integration; create a new Pages project using **Connect to Git** instead. Menu labels may vary slightly in the Cloudflare dashboard.
