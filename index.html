@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A field journal for practical cybersecurity learning, ethical hacking notes, and trusted security resources.">
+    <title>0DayNova — Security Fieldnotes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="0DayNova home">
+        <span class="brand-mark" aria-hidden="true">0N</span>
+        <span>0DayNova<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#notes">Field notes</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Find me on TryHackMe <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero page-wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Independent security learning journal</p>
+          <h1 id="hero-title">Curiosity is a<br>useful <span class="highlight">exploit.</span></h1>
+          <p class="hero-intro">Notes from the lab, lessons from the field, and a growing toolkit for understanding how systems break—and how to make them stronger.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#notes">Explore the notes <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#about">A little about me <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta"><span class="mono">LEARN / DOCUMENT / SHARE</span><span class="hero-meta-line"></span><span class="mono">EST. 2025</span></div>
+        </div>
+        <div class="hero-art" aria-label="Abstract illustration of a security research notebook">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+          <div class="art-label label-top mono">LAB / 001</div>
+          <div class="terminal-card">
+            <div class="terminal-top"><span></span><span></span><span></span><span class="terminal-name mono">fieldnotes.sh</span></div>
+            <div class="terminal-body mono">
+              <p><span class="terminal-muted">~/learning</span> $ whoami</p>
+              <p class="terminal-output">curious, always</p>
+              <p><span class="terminal-muted">~/learning</span> $ cat focus.txt</p>
+              <p class="terminal-output">web · networks · defense</p>
+              <p><span class="terminal-muted">~/learning</span> $ <span class="terminal-cursor"></span></p>
+            </div>
+          </div>
+          <div class="art-note"><span class="note-icon">↗</span><span><strong>Think like an attacker.</strong><br>Build like a defender.</span></div>
+          <div class="art-label label-bottom mono">AUTHORIZED LABS ONLY</div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Site principles">
+        <div class="ticker-track mono"><span>LEARN IN PUBLIC</span><i>✳</i><span>STAY CURIOUS</span><i>✳</i><span>GET PERMISSION</span><i>✳</i><span>SHARE WHAT WORKS</span><i>✳</i><span>LEARN IN PUBLIC</span><i>✳</i><span>STAY CURIOUS</span><i>✳</i><span>GET PERMISSION</span><i>✳</i><span>SHARE WHAT WORKS</span><i>✳</i></div>
+      </section>
+
+      <section class="section page-wrap notes-section" id="notes">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / THE JOURNAL</p><h2>Learning, <span class="serif-italic">logged.</span></h2></div>
+          <p class="section-description">A work in progress, one lab at a time. Notes focus on the method, the takeaway, and what I’d do differently next time.</p>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter field notes">
+          <span class="filter-label mono">FILTER NOTES</span>
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All notes <span>03</span></button>
+          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web security</button>
+          <button class="filter-button" type="button" data-filter="network" aria-pressed="false">Networking</button>
+          <button class="filter-button" type="button" data-filter="fundamentals" aria-pressed="false">Fundamentals</button>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card note-featured" data-category="web">
+            <div class="card-art art-web"><span class="card-number mono">NOTE / 001</span><div class="web-graphic"><span class="web-line"></span><span class="web-node node-a"></span><span class="web-node node-b"></span><span class="web-node node-c"></span><span class="web-tag mono">HTTP</span></div><span class="card-art-caption mono">REQUEST → RESPONSE</span></div>
+            <div class="note-content">
+              <div class="note-meta mono"><span>WEB SECURITY</span><span>STARTER TEMPLATE</span></div>
+              <h3>My first web security lab</h3>
+              <p>Replace this starter card with a write-up: the room or lab, the challenge, the clues you noticed, and the concept you took away.</p>
+              <a class="card-link" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Add your write-up <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="note-card" data-category="network">
+            <div class="card-art art-network"><span class="card-number mono">NOTE / 002</span><div class="network-art"><span class="network-ring ring-a"></span><span class="network-ring ring-b"></span><span class="network-core">↗</span><span class="network-label mono">TCP / IP</span></div><span class="card-art-caption mono">MAP THE CONNECTION</span></div>
+            <div class="note-content">
+              <div class="note-meta mono"><span>NETWORKING</span><span>STARTER TEMPLATE</span></div>
+              <h3>Tracing the conversation</h3>
+              <p>Document a networking exercise here: what you observed, how you verified it, and why it matters.</p>
+              <a class="card-link" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Add your write-up <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="note-card" data-category="fundamentals">
+            <div class="card-art art-basics"><span class="card-number mono">NOTE / 003</span><div class="basics-art"><span class="basics-bracket">{</span><span class="basics-word mono">0101<br>1010<br>0011</span><span class="basics-bracket">}</span></div><span class="card-art-caption mono">UNDERSTAND THE BASICS</span></div>
+            <div class="note-content">
+              <div class="note-meta mono"><span>FUNDAMENTALS</span><span>STARTER TEMPLATE</span></div>
+              <h3>Small concepts, solid foundations</h3>
+              <p>Use this space for concise explainers—commands, terminology, and the mental models that finally clicked.</p>
+              <a class="card-link" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Add your write-up <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" hidden>No notes in this category yet. Check back as the lab journal grows.</p>
+        <p class="section-footnote mono"><span class="status-dot"></span> THESE ARE STARTER PROMPTS — SWAP IN YOUR OWN NOTES AS YOU LEARN.</p>
+      </section>
+
+      <section class="toolkit-section" id="toolkit">
+        <div class="page-wrap">
+          <div class="section-heading toolkit-heading">
+            <div><p class="eyebrow">02 / THE TOOLKIT</p><h2>Good places<br>to <span class="serif-italic">begin.</span></h2></div>
+            <p class="section-description">A short list of trusted, public references for learning security concepts in authorized environments.</p>
+          </div>
+          <div class="resource-list">
+            <a class="resource-item" href="https://tryhackme.com/" target="_blank" rel="noreferrer"><span class="resource-index mono">01</span><span class="resource-name">TryHackMe</span><span class="resource-detail">Guided, hands-on learning rooms</span><span class="resource-arrow">↗</span></a>
+            <a class="resource-item" href="https://portswigger.net/web-security" target="_blank" rel="noreferrer"><span class="resource-index mono">02</span><span class="resource-name">Web Security Academy</span><span class="resource-detail">Free web security learning materials</span><span class="resource-arrow">↗</span></a>
+            <a class="resource-item" href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noreferrer"><span class="resource-index mono">03</span><span class="resource-name">OWASP Top 10</span><span class="resource-detail">Common web application security risks</span><span class="resource-arrow">↗</span></a>
+            <a class="resource-item" href="https://attack.mitre.org/" target="_blank" rel="noreferrer"><span class="resource-index mono">04</span><span class="resource-name">MITRE ATT&amp;CK</span><span class="resource-detail">A knowledge base of adversary behavior</span><span class="resource-arrow">↗</span></a>
+          </div>
+          <p class="toolkit-disclaimer"><span aria-hidden="true">✳</span> Only test systems you own or have explicit permission to assess. Keep practice inside authorized labs and programs.</p>
+        </div>
+      </section>
+
+      <section class="about-section page-wrap" id="about">
+        <div class="about-stamp mono">A LITTLE<br>ABOUT ME<br><span>↘</span></div>
+        <div class="about-copy">
+          <p class="eyebrow">03 / THE LEARNER</p>
+          <h2>Building skills.<br>Sharing the <span class="serif-italic">process.</span></h2>
+          <p>This is my corner of the internet for documenting a cybersecurity learning journey. I’m interested in understanding systems from both sides: how weaknesses happen, and how thoughtful defenders reduce risk.</p>
+          <p>Expect honest lab notes, useful references, and a record of what I’m learning—not claims of expertise. The best way to learn is to stay curious, verify your assumptions, and practice responsibly.</p>
+          <a class="button button-outline" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Connect on TryHackMe <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-wrap footer-inner">
+        <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">0N</span><span>0DayNova<span class="brand-period">.</span></span></a>
+        <p class="mono">LEARN ETHICALLY. SHARE GENEROUSLY.</p>
+        <a class="back-top mono" href="#main">BACK TO TOP ↑</a>
+        <span class="footer-copy mono">© <span id="year">2025</span> 0DAYNOVA</span>
+      </div>
+    </footer>
+  </body>
+</html>
