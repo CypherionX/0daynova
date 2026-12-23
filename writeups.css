@@ -1,0 +1,14 @@
+.fieldnote-body pre { max-width: 100%; overflow-x: auto; padding: 22px; background: #20231f; color: #e3ecd9; font: 12px/1.8 var(--mono); border-radius: 3px; }
+.fieldnote code { font-family: var(--mono); font-size: .88em; }
+.fieldnote-body p code { overflow-wrap: anywhere; }
+.evidence-table-wrap { max-width: 100%; overflow-x: auto; }
+.evidence-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; line-height: 1.7; }
+.evidence-table caption { text-align: left; margin-bottom: 14px; color: #555a50; font-size: 12px; }
+.evidence-table th, .evidence-table td { padding: 13px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.evidence-table thead { background: #dce5d2; }
+.evidence-table tbody th { width: 42%; font-weight: 600; }
+.evidence-table td code { white-space: nowrap; }
+@media (max-width: 760px) {
+  .fieldnote-body pre { padding: 16px; }
+  .evidence-table th, .evidence-table td { padding: 10px; }
+}

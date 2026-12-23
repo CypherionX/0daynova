@@ -1,0 +1,28 @@
+.fieldnote { padding-block: 48px 100px; }
+.fieldnote-header { max-width: 900px; padding-block: 48px 36px; }
+.fieldnote-header h1 { margin: 18px 0 24px; font: 700 clamp(36px, 5.5vw, 68px)/1.08 var(--display); letter-spacing: -2px; }
+.fieldnote-intro { max-width: 680px; color: #60645a; font-size: 18px; line-height: 1.7; }
+.fieldnote-meta { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 28px; color: #60645a; font-size: 10px; letter-spacing: .6px; }
+.takeaway { padding: 28px 32px; border-left: 4px solid #647455; background: #dce5d2; }
+.takeaway > p:last-child { max-width: 840px; margin: 0; font-size: 19px; line-height: 1.7; }
+.fieldnote-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 70px; margin-top: 58px; }
+.study-scope { align-self: start; padding: 24px; border: 1px solid var(--line); }
+.study-scope h2 { margin-top: 0; font: 700 18px var(--display); }
+.study-scope p, .study-scope li { font-size: 13px; line-height: 1.8; }
+.study-scope ul { padding-left: 18px; margin-block: 20px; }
+.fieldnote-body { max-width: 740px; }
+.fieldnote-body section + section { margin-top: 42px; padding-top: 32px; border-top: 1px solid var(--line); }
+.fieldnote-body h2 { margin: 12px 0 25px; font: 700 29px/1.25 var(--display); letter-spacing: -.8px; }
+.fieldnote-body h3 { margin: 28px 0 10px; font: 700 18px var(--display); }
+.fieldnote-body p, .fieldnote-body li { color: #555a50; font-size: 15px; line-height: 1.85; }
+.fieldnote-body ul, .fieldnote-body ol { padding-left: 22px; }
+.fieldnote-body li + li { margin-top: 14px; }
+.study-scope .source-note, .fieldnote-body .source-note { margin-top: 24px; color: #686c62; font-size: 12px; line-height: 1.7; }
+@media (max-width: 760px) {
+  .fieldnote { padding-block: 30px 64px; }
+  .fieldnote-header { padding-top: 32px; }
+  .fieldnote-header h1 { letter-spacing: -1.5px; }
+  .fieldnote-layout { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; }
+  .takeaway { padding: 22px; }
+  .takeaway > p:last-child { font-size: 17px; }
+}

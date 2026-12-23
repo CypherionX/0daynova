@@ -75,12 +75,22 @@
         </div>
         <div class="filter-row" role="group" aria-label="Filter field notes">
           <span class="filter-label mono">FILTER NOTES</span>
-          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All notes <span>03</span></button>
+          <button class="filter-button" type="button" data-filter="defense" aria-pressed="false">Defensive security</button>
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All notes <span>04</span></button>
           <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web security</button>
           <button class="filter-button" type="button" data-filter="network" aria-pressed="false">Networking</button>
           <button class="filter-button" type="button" data-filter="fundamentals" aria-pressed="false">Fundamentals</button>
         </div>
         <div class="notes-grid">
+          <article class="note-card note-featured" data-category="defense">
+            <div class="card-art art-network"><span class="card-number mono">NOTE / 002</span><div class="basics-art" aria-hidden="true"><span class="basics-bracket">{</span><span class="basics-word mono">SSH<br>LOGS<br>TRACE</span><span class="basics-bracket">}</span></div><span class="card-art-caption mono">ADVENT OF CYBER / DAY 16</span></div>
+            <div class="note-content">
+              <div class="note-meta mono"><span>DEFENSIVE SECURITY</span><time datetime="2026-12-11">DEC 11, 2026</time></div>
+              <h3>Footprints in the Snow: investigating SSH logins</h3>
+              <p>Connecting failed login attempts to successful access through Linux authentication logs. Findings, evidence limits, and practical SSH defenses.</p>
+              <a class="card-link" href="advent-of-cyber-2026-day-16.html">Read the investigation <span aria-hidden="true">&nearr;</span></a>
+            </div>
+          </article>
           <article class="note-card note-featured" data-category="web">
             <div class="card-art art-web"><span class="card-number mono">NOTE / 001</span><div class="web-graphic"><span class="web-line"></span><span class="web-node node-a"></span><span class="web-node node-b"></span><span class="web-node node-c"></span><span class="web-tag mono">HTTP</span></div><span class="card-art-caption mono">REQUEST → RESPONSE</span></div>
             <div class="note-content">
