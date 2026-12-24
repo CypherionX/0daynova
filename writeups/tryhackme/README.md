@@ -6,5 +6,6 @@ Original lab summaries focused on evidence, investigation methods, and defensive
 | --- | --- | --- |
 | Advent of Cyber 2026, Day 16: Footprints in the Snow | [Source notes](advent-of-cyber-2026-day-16.md) | [HTML page](../../advent-of-cyber-2026-day-16.html) |
 | Advent of Cyber 2026, Day 17: digital forensics | [Source notes](advent-of-cyber-2026-day-17.md) | [HTML page](../../advent-of-cyber-2026-day-17.html) |
+| Advent of Cyber 2026, Day 18: living off the land | [Source notes](advent-of-cyber-2026-day-18.md) | [HTML page](../../advent-of-cyber-2026-day-18.html) |
 
 Start a new entry with [template.md](template.md). Store redacted screenshots in [assets/images/tryhackme](../../assets/images/tryhackme/). See the [repository README](../../README.md) for publishing and HTML integration instructions.

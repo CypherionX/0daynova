@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A guided Windows investigation tracing ClickFix, PowerShell, certutil, and scheduled-task persistence through Sysmon evidence.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="0DayNova">
+    <meta property="og:title" content="Day 18: Tracing a Living-Off-the-Land Intrusion">
+    <meta property="og:description" content="A defensive walkthrough reflection on ClickFix, trusted Windows tools, and correlating process, network, and file events.">
+    <link rel="canonical" href="https://0daynova.cypherionx.workers.dev/advent-of-cyber-2026-day-18.html">
+    <meta property="og:url" content="https://0daynova.cypherionx.workers.dev/advent-of-cyber-2026-day-18.html">
+    <meta name="twitter:card" content="summary">
+    <title>Day 18: Tracing a Living-Off-the-Land Intrusion | 0DayNova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fieldnote.css">
+    <link rel="stylesheet" href="writeups.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="0DayNova home">
+        <span class="brand-mark" aria-hidden="true">0N</span>
+        <span>0DayNova<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#notes">Field notes</a>
+        <a href="news.html">News</a>
+        <a href="resources.html">Resources</a>
+        <a href="index.html#toolkit">Toolkit</a>
+        <a href="index.html#about">About</a>
+        <a class="nav-cta" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Find me on TryHackMe <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main" class="page-wrap fieldnote">
+      <a class="text-link" href="index.html#notes">&larr; All field notes</a>
+      <header class="fieldnote-header">
+        <p class="eyebrow">FIELD NOTE / 004 &middot; ADVENT OF CYBER 2026 &middot; DAY 18</p>
+        <h1>Trusted tools.<br>Suspicious <span class="serif-italic">behavior.</span></h1>
+        <p class="fieldnote-intro">Tracing a living-off-the-land intrusion from a fake verification page to PowerShell, a staged download, and scheduled-task persistence. A guided walkthrough reflection on Windows detection.</p>
+        <div class="fieldnote-meta mono"><span>PUBLISHED <time datetime="2026-12-24">DEC 24, 2026</time></span><span>DEFENSIVE SECURITY</span><span>GUIDED WALKTHROUGH</span></div>
+      </header>
+      <aside class="takeaway" aria-labelledby="takeaway-title"><p class="eyebrow" id="takeaway-title">THE KEY TAKEAWAY</p><p>A trusted executable can still perform suspicious actions. Correlating process ancestry, arguments, network activity, and file creation tells a stronger story than a process name alone.</p></aside>
+      <div class="fieldnote-layout">
+        <aside class="study-scope">
+          <h2>Investigation brief</h2><p>TryHackMe<br>Advent of Cyber 2026 &middot; Day 18</p>
+          <ul><li>ClickFix social engineering</li><li>Living off the land</li><li>Sysmon Event IDs 1, 3, 11</li><li>PowerShell inspection</li><li>Persistence validation</li></ul>
+          <a class="card-link" href="writeups/tryhackme/advent-of-cyber-2026-day-18.md">Read Markdown source &nearr;</a>
+          <p class="source-note">Based on the supplied guided walkthrough. Raw logs and independent execution results are not attached.</p>
+          <a class="card-link" href="resources.html">Explore related resources &nearr;</a>
+          <p><a class="card-link" href="advent-of-cyber-2026-day-17.html">Previous: digital forensics &larr;</a></p>
+        </aside>
+        <article class="fieldnote-body" aria-label="Day 18 Windows investigation write-up">
+<section aria-labelledby="section-1"><h2 id="section-1">Executive summary</h2>
+<p>The walkthrough investigates unusual outbound traffic from <code>WAREVILLE-DSKTP-007</code>, a simulated workstation used by a control-room technician. The described intrusion progresses from a fake verification page to PowerShell execution, a download using a trusted Windows utility, and scheduled-task persistence. My focus is reconstructing that sequence from process, network, and file-creation evidence rather than judging a process by its name or signature alone.</p>
+</section>
+<section aria-labelledby="section-2"><h2 id="section-2">Scope and evidence</h2>
+<p>This entry summarizes the supplied guided lab material. Raw EVTX files, event exports, decoded input, and answer values were not supplied. The findings below are attributed to the walkthrough, rather than presented as independently reproduced results. The story reports no preceding antivirus alerts; that absence does not establish that the activity was undetectable.</p>
+</section>
+<section aria-labelledby="section-3"><h2 id="section-3">Reconstructed sequence</h2>
+<div class="evidence-table-wrap" role="region" aria-label="Walkthrough sequence" tabindex="0"><table class="evidence-table"><caption>Sequence described by the supplied walkthrough</caption><thead><tr><th scope="col">Stage</th><th scope="col">Behavior described by the walkthrough</th><th scope="col">Evidence to correlate</th></tr></thead><tbody><tr><th scope="row">Entry</th><td>A phishing page presents a fake CAPTCHA and instructs the user to paste a command into Windows Run</td><td>Reconstructed page, clipboard behavior, and subsequent process creation</td></tr><tr><th scope="row">Execution</th><td><code>explorer.exe</code> launches <code>powershell.exe</code> with an encoded command</td><td><code>task3-logs.evtx</code>: Sysmon Event ID 1, including parent image, command line, user, and process identity</td></tr><tr><th scope="row">Outbound activity</th><td>PowerShell contacts a URL ending in <code>update.ps1</code></td><td><code>task3-logs.evtx</code>: Sysmon Event ID 3 correlated with the PowerShell process</td></tr><tr><th scope="row">Download</th><td><code>certutil.exe</code> is used to retrieve the next stage, described as <code>stage2.exe</code> in <code>C:\Windows\</code></td><td><code>task4-logs.evtx</code>: Event IDs 1, 3, and 11</td></tr><tr><th scope="row">Persistence</th><td>A scheduled task with an update-like name is configured to launch the staged file at logon</td><td><code>task5-logs.evtx</code>: Event ID 1, followed by task-registration evidence where available</td></tr></tbody></table></div>
+<p>This is a relative sequence, not a timestamped forensic timeline. Event times and the exact scheduled-task name and principal were not included in the supplied text.</p>
+</section>
+<section aria-labelledby="section-4"><h2 id="section-4">ClickFix: user-driven execution</h2>
+<p>The fake verification page copies a command to the clipboard and persuades the user to run it. That connects social engineering to execution through a legitimate interface. The process relationship <code>explorer.exe</code> to <code>powershell.exe</code> can also occur during ordinary work, so it needs context from arguments, user activity, and subsequent events.</p>
+<p>The story states that the technician uses an Administrator account for daily work. That increases concern about potential impact, but account membership alone does not prove that every child process ran with an elevated token. Integrity level and user fields should be checked before making privilege claims.</p>
+</section>
+<section aria-labelledby="section-5"><h2 id="section-5">Decode for inspection, without execution</h2>
+<p>The lab describes a Base64-encoded PowerShell command. Its CyberChef workflow is <strong>From Base64</strong>, followed by <strong>Decode Text</strong> using <strong>UTF-16LE (1200)</strong>. The goal is to inspect the resulting text, without running it. Encoding is reversible representation, not encryption.</p>
+<p>The supplied decoded example fetches script text and passes it to <code>Invoke-Expression</code> (<code>IEX</code>). The destination is retained only as a defanged indicator: <code>hxxp://179[.]197[.]236[.]7/update.ps1</code>. This is a walkthrough indicator, not independently verified live infrastructure.</p>
+<p><code>-EncodedCommand</code> is a review signal, not proof of malicious intent. Similarly, hidden-window options affect visibility, while <code>-NoProfile</code> suppresses profile loading; it does not itself hide the window. Meaning comes from the full command line and surrounding activity.</p>
+</section>
+<section aria-labelledby="section-6"><h2 id="section-6">Correlate the Sysmon events</h2>
+<p>Sysmon Event ID 1 records process creation, Event ID 3 records network connections when configured, and Event ID 11 records file creation or overwrite. Correlate the host, event timestamps, image, user, and ProcessGuid. Process IDs can be reused, so matching a PID alone is weaker evidence.</p>
+<p>For the described download, compare the <code>certutil.exe</code> command line with its network event and file-creation event. Check that the file event names the intended output and is tied to the relevant process. A network event alone does not prove that the complete response was received or that downloaded code executed. A file-creation event alone does not prove the file&#x27;s contents or maliciousness.</p>
+<p>The initial script stage is described as running in memory, but the next stage is explicitly written to disk. Calling the whole chain fileless would obscure a useful evidence source. Modern endpoint products can inspect behavior and script activity as well as file signatures; a trusted signature does not make an execution benign.</p>
+</section>
+<section aria-labelledby="section-7"><h2 id="section-7">Validate persistence separately</h2>
+<p>The walkthrough describes a logon-triggered scheduled task. A process-creation event can reveal an attempt to register it, but successful registration and later execution need corroboration. Review task definitions, Task Scheduler operational events, and Security events where auditing is enabled, then look for execution of the configured action.</p>
+<p>The exact native utility, task name, trigger arguments, and execution principal should be copied from the actual evidence before being reported as findings. The pasted questions are marked correct but contain no answer values for the utility or principal, so this entry does not supply them.</p>
+</section>
+<section aria-labelledby="section-8"><h2 id="section-8">Detection and response takeaways</h2>
+<ul><li>Investigate command lines, ancestry, destinations, and user context together. Signed binaries are part of the evidence, not a reason to close an alert.</li><li>Correlate encoded PowerShell, unusual outbound traffic, file creation, and new scheduled tasks. Each signal can be legitimate; the combination and sequence determine investigative priority.</li><li>Reduce routine use of administrative accounts and teach users that verification pages should not require pasting commands into Windows Run.</li><li>Preserve endpoint and task evidence before containment changes. If compromise is confirmed, isolate affected access, review the task and staged file, and scope related activity across the fleet.</li><li>Verify recovery against observed behavior and persistence artifacts rather than relying on an empty antivirus alert list.</li></ul>
+</section>
+<section aria-labelledby="section-9"><h2 id="section-9">Next evidence to capture</h2>
+<p>Add redacted Event IDs 1, 3, and 11 with UTC times, record identifiers, ProcessGuids, integrity levels, destination fields, and target filenames. Include the task definition and registration result, plus evidence of whether its action actually ran. Record log configuration and gaps so missing events are not mistaken for absent behavior.</p>
+</section>
+<section aria-labelledby="section-10"><h2 id="section-10">References</h2>
+<ul><li>Supplied TryHackMe Advent of Cyber 2026 Day 18 walkthrough.</li><li><a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon">Microsoft Sysmon documentation</a>.</li><li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1">Windows PowerShell command-line parameters</a>.</li><li><a href="resources.html">0DayNova Resources: LOLBAS, GTFOBins, and CyberChef</a>.</li></ul>
+</section>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="page-wrap footer-inner">
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">0N</span><span>0DayNova<span class="brand-period">.</span></span></a>
+        <p class="mono">LEARN ETHICALLY. SHARE GENEROUSLY.</p>
+        <a class="back-top mono" href="#main">BACK TO TOP ↑</a>
+        <span class="footer-copy mono">© <span id="year">2025</span> 0DAYNOVA</span>
+      </div>
+    </footer>
+  </body>
+</html>
