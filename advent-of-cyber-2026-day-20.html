@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A guided reconnaissance reflection covering Nmap TCP and UDP scanning, service fingerprints, banner grabbing, and a gated control channel.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="0DayNova">
+    <meta property="og:title" content="Day 20: Mapping an Exposed Control Channel">
+    <meta property="og:description" content="From default TCP scans to UDP clues and port knocking: interpreting network evidence without overstating access.">
+    <link rel="canonical" href="https://0daynova.cypherionx.workers.dev/advent-of-cyber-2026-day-20.html">
+    <meta property="og:url" content="https://0daynova.cypherionx.workers.dev/advent-of-cyber-2026-day-20.html">
+    <meta name="twitter:card" content="summary">
+    <title>Day 20: Network Reconnaissance &amp; Port Scanning | 0DayNova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fieldnote.css">
+    <link rel="stylesheet" href="writeups.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="0DayNova home">
+        <span class="brand-mark" aria-hidden="true">0N</span>
+        <span>0DayNova<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#notes">Field notes</a>
+        <a href="news.html">News</a>
+        <a href="resources.html">Resources</a>
+        <a href="index.html#toolkit">Toolkit</a>
+        <a href="index.html#about">About</a>
+        <a class="nav-cta" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Find me on TryHackMe <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main" class="page-wrap fieldnote">
+      <a class="text-link" href="index.html#notes">&larr; All field notes</a>
+      <header class="fieldnote-header">
+        <p class="eyebrow">FIELD NOTE / 006 &middot; ADVENT OF CYBER 2026 &middot; DAY 20</p>
+        <h1>Map the ports.<br>Follow the <span class="serif-italic">evidence.</span></h1>
+        <p class="fieldnote-intro">Using TCP and UDP scans, service fingerprints, and raw banners to trace a route to a gated lab service. A guided reflection on disciplined network reconnaissance.</p>
+        <div class="fieldnote-meta mono"><span>PUBLISHED <time datetime="2026-12-24">DEC 24, 2026</time></span><span>NETWORK RECONNAISSANCE</span><span>GUIDED WALKTHROUGH</span></div>
+      </header>
+      <aside class="takeaway" aria-labelledby="takeaway-title"><p class="eyebrow" id="takeaway-title">THE KEY TAKEAWAY</p><p>A default scan is a starting point. Expand coverage deliberately, follow service clues, and verify changes in reachability before claiming what a system exposes.</p></aside>
+      <div class="fieldnote-layout">
+        <aside class="study-scope">
+          <h2>Recon brief</h2><p>TryHackMe<br>Advent of Cyber 2026 &middot; Day 20</p>
+          <ul><li>TCP scan coverage</li><li>Service and version detection</li><li>Banner grabbing</li><li>Targeted UDP probes</li><li>Port-knock validation</li></ul>
+          <a class="card-link" href="writeups/tryhackme/advent-of-cyber-2026-day-20.md">Read Markdown source &nearr;</a>
+          <p class="source-note">Based on the supplied guided walkthrough and example output. Independent scans and packet captures are not attached.</p>
+          <a class="card-link" href="advent-of-cyber-2026-day-19.html">Previous: scope and safe proof &larr;</a>
+        </aside>
+        <article class="fieldnote-body" aria-label="Day 20 network reconnaissance write-up">
+<section aria-labelledby="section-1"><h2 id="section-1">Executive summary</h2>
+<p>This walkthrough uses Nmap, web-page inspection, and banner grabbing to map a simulated server&#x27;s exposed services. The route progresses from a default TCP scan to full-port coverage, service identification, a targeted UDP probe, and a port-knock sequence that makes a gated TCP service reachable. My main takeaway is that each result should guide the next scoped question, while port labels and scan states need careful interpretation.</p>
+</section>
+<section aria-labelledby="section-2"><h2 id="section-2">Scope and evidence</h2>
+<p>This entry summarizes the supplied TryHackMe walkthrough and its example outputs. Independent scan files, packet captures, and final answer values were not supplied. The room&#x27;s dated terminal output belongs to the scenario, rather than establishing when I ran an exercise. Commands below illustrate the authorized lab workflow using <code>LAB_IP</code> as a placeholder; they were not executed against the target while preparing this page.</p>
+<p>The exercise ends at identifying the gated service and receiving its proof-of-access banner. It does not demonstrate control of a real grid, restoration of electricity, privilege escalation, or the identity of an operator.</p>
+</section>
+<section aria-labelledby="section-3"><h2 id="section-3">Start broad, then ask specific questions</h2>
+<pre><code># Replace LAB_IP with the assigned TryHackMe target.
+nmap LAB_IP
+nmap -p- LAB_IP
+nmap -sV -p 8080 LAB_IP
+nc LAB_IP 3000</code></pre>
+<p>The default scan checks the 1,000 most common TCP ports. The supplied output reports four open ports: 22, 80, 3000, and 8080. Expanding to <code>-p-</code> checks TCP ports 1 through 65535 and adds a filtered result on port 1225.</p>
+<p>The distinction matters: filtered means probes cannot establish whether the port is open or closed, commonly because filtering prevents useful responses. It does not independently prove that a listening service exists behind the filter. Likewise, a service label based on a port number is a starting hypothesis rather than confirmed application identity.</p>
+</section>
+<section aria-labelledby="section-4"><h2 id="section-4">Combine web clues with service evidence</h2>
+<p>The walkthrough&#x27;s dashboard on port 80 contains a reference to UDP 40311. That clue narrows the next scan rather than justifying unrelated probing.</p>
+<p>On TCP 8080, version detection reports <code>GridManager/1.6.1</code>. On TCP 3000, a direct Netcat connection returns a <code>Techo-Relay v3.1</code> greeting, refining the default scan&#x27;s <code>ppp</code> label. Banners and fingerprints are evidence about what a service reports, not guarantees about its implementation or patch status. The version string alone does not establish a vulnerability or a verified CVE match.</p>
+</section>
+<section aria-labelledby="section-5"><h2 id="section-5">Check the UDP lead</h2>
+<pre><code># The walkthrough combines UDP scanning, version probes, and default scripts.
+sudo nmap -sU -sV -sC -p 40311 LAB_IP</code></pre>
+<p>This reproduces the components of the room&#x27;s compact <code>-sUVC</code> option spelling. Default scripts and version probes add active interactions, so their use belongs within the authorized lab scope.</p>
+<p>UDP has no TCP-style connection handshake. A silent response can leave a port classified as <code>open|filtered</code>, and timeouts or rate limiting can make scans slow. Here the supplied output reports <code>40311/udp</code> as open and includes a relay response. The walkthrough identifies that response as the source of the ordered knock sequence and target-port clue; its displayed excerpt does not include every line of that response.</p>
+</section>
+<section aria-labelledby="section-6"><h2 id="section-6">Verify the gated-port transition</h2>
+<p>The walkthrough gives the sequence as <strong>24, 12, 2026</strong>, in that order. Its lab firewall temporarily permits access to TCP 1225 after recognizing the sequence from the tester&#x27;s source address. Sequence, timing, and source identity affect the result; a knock sequence is not a substitute for service authentication.</p>
+<p>After the approved sequence, verify the specific port and inspect the greeting:</p>
+<pre><code>nmap -p 1225 LAB_IP
+nc LAB_IP 1225</code></pre>
+<p>The walkthrough describes an open-port result and a relay-unlocked banner. A convincing record would retain the before-and-after scan states, source address, times, and banner. A connection to the service establishes reachability and the reported response; it does not establish wider system access.</p>
+</section>
+<section aria-labelledby="section-7"><h2 id="section-7">Findings described by the walkthrough</h2>
+<div class="evidence-table-wrap" role="region" aria-labelledby="section-7" tabindex="0"><table class="evidence-table"><caption>Findings described by the walkthrough</caption><thead><tr><th scope="col">Evidence point</th><th scope="col">Reported result</th></tr></thead><tbody><tr><th scope="row">Initial open TCP ports</th><td>22, 80, 3000, 8080: four ports</td></tr><tr><th scope="row">Full TCP scan&#x27;s additional lead</th><td>1225/tcp reported filtered before the knock</td></tr><tr><th scope="row">Port 8080 service fingerprint</th><td><code>GridManager/1.6.1</code></td></tr><tr><th scope="row">Port 3000 greeting</th><td><code>Techo-Relay v3.1</code></td></tr><tr><th scope="row">Dashboard&#x27;s UDP lead</th><td>40311/udp</td></tr><tr><th scope="row">Knock sequence described in the text</th><td>24, 12, 2026</td></tr><tr><th scope="row">Gated service after the sequence</th><td>1225/tcp, with an unlocked-relay greeting</td></tr></tbody></table></div>
+<p>The supplied output uses slightly different formatting for the port 8080 fingerprint; the product and version agree. Flags and credential material are omitted from this portfolio summary.</p>
+</section>
+<section aria-labelledby="section-8"><h2 id="section-8">Defensive relevance</h2>
+<ul><li>Inventory both TCP and UDP services, including services on uncommon ports. A default TCP scan is not complete exposure coverage.</li><li>Review web-page source and service greetings for operational clues or credential leakage. Reduce unnecessary disclosures, while recognizing that banner removal alone is not access control.</li><li>Restrict management interfaces and require appropriate authentication even when a port is gated by firewall rules or knocking.</li><li>Validate reported versions against deployment records and vendor guidance before making patch or vulnerability claims.</li><li>Retain probe context and firewall configuration when interpreting filtered states or changes in reachability.</li></ul>
+</section>
+<section aria-labelledby="section-9"><h2 id="section-9">Evidence to capture next</h2>
+<p>Record scan commands, Nmap version, target assignment, source address, UTC timestamps, and normal or XML output. Save the relevant dashboard excerpt, UDP response, and redacted banners. A packet capture and firewall events would help explain the knock sequence and port-state transition without guessing from scanner output alone.</p>
+</section>
+<section aria-labelledby="section-10"><h2 id="section-10">References</h2>
+<ul><li>Supplied TryHackMe Advent of Cyber 2026 Day 20 story and port-scanning walkthrough.</li><li><a href="https://nmap.org/book/man-port-scanning-basics.html">Nmap: port states</a>.</li><li><a href="https://nmap.org/book/man-port-specification.html">Nmap: port specification</a>.</li><li><a href="https://nmap.org/book/man-version-detection.html">Nmap: service and version detection</a>.</li></ul>
+</section>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="page-wrap footer-inner">
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">0N</span><span>0DayNova<span class="brand-period">.</span></span></a>
+        <p class="mono">LEARN ETHICALLY. SHARE GENEROUSLY.</p>
+        <a class="back-top mono" href="#main">BACK TO TOP ↑</a>
+        <span class="footer-copy mono">© <span id="year">2025</span> 0DAYNOVA</span>
+      </div>
+    </footer>
+  </body>
+</html>
