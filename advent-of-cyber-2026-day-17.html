@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A digital forensics lab covering JPEG header repair, EXIF metadata, and embedded ZIP analysis from TryHackMe Advent of Cyber 2026 Day 17.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="0DayNova">
+    <meta property="og:title" content="Day 17: Recovering Clues from a Damaged Image">
+    <meta property="og:description" content="File repair, metadata review, and embedded archive analysis: a digital forensics portfolio write-up.">
+    <link rel="canonical" href="https://0daynova.cypherionx.workers.dev/advent-of-cyber-2026-day-17.html">
+    <meta property="og:url" content="https://0daynova.cypherionx.workers.dev/advent-of-cyber-2026-day-17.html">
+    <meta name="twitter:card" content="summary">
+    <title>Day 17: Digital Forensics &amp; File Recovery | 0DayNova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fieldnote.css">
+    <link rel="stylesheet" href="writeups.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="0DayNova home">
+        <span class="brand-mark" aria-hidden="true">0N</span>
+        <span>0DayNova<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#notes">Field notes</a>
+        <a href="news.html">News</a>
+        <a href="index.html#toolkit">Toolkit</a>
+        <a href="index.html#about">About</a>
+        <a class="nav-cta" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Find me on TryHackMe <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main" class="page-wrap fieldnote">
+      <a class="text-link" href="index.html#notes">&larr; All field notes</a>
+      <header class="fieldnote-header">
+        <p class="eyebrow">FIELD NOTE / 003 &middot; ADVENT OF CYBER 2026 &middot; DAY 17</p>
+        <h1>A damaged image.<br>A trail of <span class="serif-italic">clues.</span></h1>
+        <p class="fieldnote-intro">Recovering a JPEG header, reading metadata, and finding an embedded archive. A digital forensics exercise in examining what a file contains beyond its visible image.</p>
+        <div class="fieldnote-meta mono"><span>PUBLISHED <time datetime="2026-12-23">DEC 23, 2026</time></span><span>DIGITAL FORENSICS</span><span>TRYHACKME / DAY 17</span></div>
+      </header>
+      <aside class="takeaway" aria-labelledby="takeaway-title"><p class="eyebrow" id="takeaway-title">THE KEY TAKEAWAY</p><p>A file that will not open can still contain useful evidence. Preserve the original, inspect its structure, and corroborate each clue before drawing a conclusion.</p></aside>
+      <div class="fieldnote-layout">
+        <aside class="study-scope">
+          <h2>Investigation brief</h2><p>TryHackMe<br>Advent of Cyber 2026 &middot; Day 17</p>
+          <ul><li>File signatures</li><li>Hex inspection and repair</li><li>EXIF metadata</li><li>Embedded archive analysis</li><li>Evidence preservation</li></ul>
+          <a class="card-link" href="writeups/tryhackme/advent-of-cyber-2026-day-17.md">Read Markdown source &nearr;</a>
+          <p class="source-note">Based on supplied room notes and accepted answers. The original artifact and screenshots are not attached.</p>
+          <a class="card-link" href="advent-of-cyber-2026-day-16.html">Previous: SSH investigation &larr;</a>
+        </aside>
+        <article class="fieldnote-body" aria-label="Day 17 digital forensics write-up">
+<section aria-labelledby="section-1"><h2 id="section-1">Executive summary</h2>
+<p>This lab follows the recovery of <code>grid_dump</code>, a damaged file associated with a simulated power-grid incident. I studied a forensic workflow that combines file-signature inspection, header repair, EXIF metadata review, and identification of an embedded archive. The supplied accepted answers identify the image format, operation name, archive type, and information recovered from a note.</p>
+</section>
+<section aria-labelledby="section-2"><h2 id="section-2">Evidence and scope</h2>
+<p>This write-up summarizes supplied room notes and answers marked correct by TryHackMe. The original file, tool output, and screenshots were not supplied, so the commands below illustrate the workflow rather than a recorded execution transcript. The photo&#x27;s original timestamp and city were not included in the pasted answers and remain undocumented here.</p>
+</section>
+<section aria-labelledby="section-3"><h2 id="section-3">Preserve before repairing</h2>
+<p>Work on a copy and retain the original unchanged. Record an integrity hash for the original and the working copy before editing, then record the modified copy&#x27;s hash and the exact offsets and bytes changed. A repair creates a derived artifact; it should remain distinguishable from the original evidence.</p>
+<pre><code>cp -p grid_dump grid_dump.working
+sha256sum grid_dump grid_dump.working
+file grid_dump.working
+xxd -l 32 grid_dump.working</code></pre>
+<p>The supplied answer reports that <code>file</code> initially classified the artifact as <code>data</code>. That is an unrecognized type, rather than proof by itself of deliberate tampering. File extensions are labels; signature bytes and internal structure provide stronger identification clues. A partial signature is a lead to validate against the rest of the file.</p>
+</section>
+<section aria-labelledby="section-4"><h2 id="section-4">Identify and repair the header</h2>
+<p>The accepted answers identify the evidence as a JPEG image and the restored leading bytes as <code>FF D8 FF</code>. In the lab, readable internal markers provided clues after the leading signature had been wiped.</p>
+<pre><code>hexedit grid_dump.working
+# Make only the justified header changes in the working copy.
+file grid_dump.working
+xxd -l 32 grid_dump.working
+sha256sum grid_dump.working</code></pre>
+<p>After repair, check both format recognition and whether the image decodes successfully in the lab viewer. Recognition alone does not establish that every part of the file is intact. The operation name reported from the image was <code>OPERATION-BLACKOUT</code>.</p>
+</section>
+<section aria-labelledby="section-5"><h2 id="section-5">Review metadata with context</h2>
+<pre><code>exiftool grid_dump.working
+exiftool -DateTimeOriginal -GPSPosition grid_dump.working
+exiftool -c &quot;%.6f&quot; -GPSPosition grid_dump.working</code></pre>
+<p>The workflow uses EXIF fields to look for capture time and geographic clues. For map input, write decimal coordinates as latitude followed by longitude, using negative values for South or West. Neither the coordinates nor a city answer was present in the supplied notes, so no location is claimed here.</p>
+<p>Metadata can be absent, edited, or copied. A capture timestamp may lack a timezone, and coordinates do not establish who operated the device. Corroborate both with independent evidence before making attribution or timeline claims. EXIF is common in photographs, but it is not present in every image.</p>
+</section>
+<section aria-labelledby="section-6"><h2 id="section-6">Inspect for embedded data</h2>
+<pre><code>strings grid_dump.working | less
+binwalk grid_dump.working
+unzip -l grid_dump.working</code></pre>
+<p>Readable strings can suggest a filename or clue. A filename alone does not prove that a separate file is embedded. Signature scanning provides another lead, which should be confirmed by parsing the candidate structure and reviewing its contents. Some signatures, such as TIFF structures used by EXIF, may be legitimate parts of the image.</p>
+<p>The accepted answers identify an embedded ZIP archive and a password clue in the file. The workflow uses the already recovered password to open the lab archive; password guessing is not part of this write-up. Extract into a separate analysis directory, preserve the image, and inspect recovered text without executing unknown content. When a password is required, use an interactive prompt rather than placing it in command history.</p>
+<pre><code>mkdir -p extracted-day17
+unzip grid_dump.working -d extracted-day17</code></pre>
+<p>An extra-bytes warning can occur when image data precedes an appended ZIP archive. That warning alone does not validate the recovered material. Check the extraction result and document the recovered files.</p>
+</section>
+<section aria-labelledby="section-7"><h2 id="section-7">Reported findings</h2>
+<div class="evidence-table-wrap" role="region" aria-label="Day 17 reported findings" tabindex="0"><table class="evidence-table"><caption>Findings from supplied room answers</caption><thead><tr><th scope="col">Evidence point</th><th scope="col">Finding from supplied accepted answers</th></tr></thead><tbody><tr><th scope="row">Initial file classification</th><td><code>data</code></td></tr><tr><th scope="row">Recovered format</th><td>JPEG</td></tr><tr><th scope="row">Restored leading bytes</th><td><code>FF D8 FF</code></td></tr><tr><th scope="row">Operation name in the image</th><td><code>OPERATION-BLACKOUT</code></td></tr><tr><th scope="row">Embedded archive type</th><td>ZIP</td></tr><tr><th scope="row">Control-server address reported in the recovered note</th><td><code>10.10.13.37</code></td></tr><tr><th scope="row">Mechanism the note says must be disabled</th><td><code>grid lockout</code></td></tr><tr><th scope="row">Original capture time and mapped city</th><td>Not supplied</td></tr></tbody></table></div>
+<p>The private IP address and lockout reference are findings from the simulated scenario. They are not independently verified infrastructure or instructions to modify a real power system. The archive password is omitted from this public summary.</p>
+</section>
+<section aria-labelledby="section-8"><h2 id="section-8">What I learned</h2>
+<ul><li>Separate a file&#x27;s label, signature, internal structure, and ability to decode when assessing its type and condition.</li><li>Preserve originals and document repairs so another analyst can distinguish evidence from derived artifacts.</li><li>Treat metadata and readable strings as leads that need context and corroboration.</li><li>Recognize that an image can carry additional data beyond what a viewer displays.</li><li>Explain the difference between a confirmed lab answer and a finding supported by attached forensic output.</li></ul>
+</section>
+<section aria-labelledby="section-9"><h2 id="section-9">Next evidence to capture</h2>
+<p>Add before-and-after header views, recorded byte offsets, artifact hashes, a redacted EXIF report with timezone limitations, the archive offset and listing, and a redacted recovered note. Record extraction results and tool versions so the workflow can be repeated.</p>
+</section>
+<section aria-labelledby="section-10"><h2 id="section-10">Attribution</h2>
+<p>Original portfolio summary based on the supplied TryHackMe Advent of Cyber 2026 Day 17 material and accepted answers. No official room subtitle, difficulty rating, or completion date was supplied; none is inferred here.</p>
+</section>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="page-wrap footer-inner">
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">0N</span><span>0DayNova<span class="brand-period">.</span></span></a>
+        <p class="mono">LEARN ETHICALLY. SHARE GENEROUSLY.</p>
+        <a class="back-top mono" href="#main">BACK TO TOP ↑</a>
+        <span class="footer-copy mono">© <span id="year">2025</span> 0DAYNOVA</span>
+      </div>
+    </footer>
+  </body>
+</html>
