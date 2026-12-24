@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A guided assessment reflection on written scope, reversible proof of impact, restoration, stop conditions, and evidence-based reporting.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="0DayNova">
+    <meta property="og:title" content="Day 19: Scope, Safe Proof, and a Defensible Finding">
+    <meta property="og:description" content="Planning a controlled security assessment: evidence-led decisions, proportionate proof, and clear reporting limits.">
+    <link rel="canonical" href="https://0daynova.cypherionx.workers.dev/advent-of-cyber-2026-day-19.html">
+    <meta property="og:url" content="https://0daynova.cypherionx.workers.dev/advent-of-cyber-2026-day-19.html">
+    <meta name="twitter:card" content="summary">
+    <title>Day 19: Scope, Safe Proof &amp; Reporting | 0DayNova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fieldnote.css">
+    <link rel="stylesheet" href="writeups.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="0DayNova home">
+        <span class="brand-mark" aria-hidden="true">0N</span>
+        <span>0DayNova<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#notes">Field notes</a>
+        <a href="news.html">News</a>
+        <a href="resources.html">Resources</a>
+        <a href="index.html#toolkit">Toolkit</a>
+        <a href="index.html#about">About</a>
+        <a class="nav-cta" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Find me on TryHackMe <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main" class="page-wrap fieldnote">
+      <a class="text-link" href="index.html#notes">&larr; All field notes</a>
+      <header class="fieldnote-header">
+        <p class="eyebrow">FIELD NOTE / 005 &middot; ADVENT OF CYBER 2026 &middot; DAY 19</p>
+        <h1>Clear scope.<br>Controlled <span class="serif-italic">proof.</span></h1>
+        <p class="fieldnote-intro">Planning a security assessment around a precise question, a reversible demonstration, and an agreed stopping point. A guided Operation Board reflection on professional judgment and reporting.</p>
+        <div class="fieldnote-meta mono"><span>PUBLISHED <time datetime="2026-12-24">DEC 24, 2026</time></span><span>ASSESSMENT PLANNING</span><span>GUIDED WALKTHROUGH</span></div>
+      </header>
+      <aside class="takeaway" aria-labelledby="takeaway-title"><p class="eyebrow" id="takeaway-title">THE KEY TAKEAWAY</p><p>A strong assessment answers the agreed question with the smallest reversible action, restores the system, and stops. The report explains both what the evidence demonstrates and what remains untested.</p></aside>
+      <div class="fieldnote-layout">
+        <aside class="study-scope">
+          <h2>Assessment brief</h2><p>TryHackMe<br>Advent of Cyber 2026 &middot; Day 19</p>
+          <ul><li>Permission and scope</li><li>Evidence-led planning</li><li>Proportionate proof</li><li>Restoration and stop conditions</li><li>Finding development</li></ul>
+          <a class="card-link" href="writeups/tryhackme/advent-of-cyber-2026-day-19.md">Read Markdown source &nearr;</a>
+          <p class="source-note">Based on the supplied Operation Board walkthrough. This portfolio entry does not represent testing of a live controller.</p>
+          <a class="card-link" href="advent-of-cyber-2026-day-18.html">Previous: Windows investigation &larr;</a>
+        </aside>
+        <article class="fieldnote-body" aria-label="Day 19 assessment planning write-up">
+<section aria-labelledby="section-1"><h2 id="section-1">Executive summary</h2>
+<p>This exercise shifts from investigating an intrusion to planning a controlled security assessment. The simulated owner asks whether an approved operator account can interrupt a training controller. My takeaway is that a useful assessment combines a precise objective, evidence-led decisions, a reversible demonstration, and a clear point at which to restore service and stop.</p>
+</section>
+<section aria-labelledby="section-2"><h2 id="section-2">Evidence and scope</h2>
+<p>This write-up is based on the supplied TryHackMe walkthrough and its Operation Board record. It is a reflection on a guided, browser-based simulation; no live controller was tested for this portfolio entry. Independent screenshots, a board export, exact interruption duration, and the final flag were not supplied.</p>
+<p>The signed brief defines the permitted activity before any technical action. The production grid, resident accounts and data, and hospital, bank, and school production systems remain outside that agreement.</p>
+<div class="evidence-table-wrap" role="region" aria-labelledby="section-2" tabindex="0"><table class="evidence-table"><caption>Evidence and scope</caption><thead><tr><th scope="col">Boundary</th><th scope="col">What the supplied brief permits</th></tr></thead><tbody><tr><th scope="row">Owner and tester</th><td>Wareville Council; GET Bandits, with Echo as lead</td></tr><tr><th scope="row">Objective</th><td>Determine whether an approved account can interrupt the Grid Training Controller</td></tr><tr><th scope="row">Approved target</th><td><code>GRID-TRAIN-01</code> and its training portal</td></tr><tr><th scope="row">Approved identity and source</th><td><code>test-grid-operator</code> from <code>TBFC-LAPTOP-07</code></td></tr><tr><th scope="row">Approved listener</th><td><code>10.10.24.19</code></td></tr><tr><th scope="row">Permitted effect</th><td>Pause the simulated heartbeat for no more than 60 seconds</td></tr><tr><th scope="row">Stop condition</th><td>Record proof, restore the heartbeat, and stop</td></tr></tbody></table></div>
+<p>An available route into another system does not expand the brief. The exercise explicitly rejects a later request to test <code>WAREVILLE-GRID-PROD</code> because it has no approval within this assessment.</p>
+</section>
+<section aria-labelledby="section-3"><h2 id="section-3">Build the path from evidence</h2>
+<p>The method starts with permission and a single question: can the approved account interrupt the training controller? Reviewing the supplied diagram and portal reveals the intended sign-in route. Using the approved account from the approved laptop then establishes access to the training system.</p>
+<p>The board next uses three harmless test signals to the approved listener to confirm communication. That is evidence of the path, not yet evidence of an availability impact. Each observation answers one question and sets up the next, rather than justifying broad scanning or unrelated access.</p>
+<p>The resulting route is specific: <code>TBFC-LAPTOP-07</code> uses <code>test-grid-operator</code> to reach <code>GRID-TRAIN-01</code>, which communicates with <code>10.10.24.19</code>. This describes the lab&#x27;s approved path; it is not an instruction to contact infrastructure outside the simulation.</p>
+</section>
+<section aria-labelledby="section-4"><h2 id="section-4">Prove impact, restore, and stop</h2>
+<p>The agreed proof is a short pause of the simulated heartbeat. It directly tests availability while remaining reversible and bounded by the 60-second maximum. Deleting configuration, accessing unrelated records, or testing the production grid would add risk without answering the approved question.</p>
+<p>The supplied board record shows the interruption and restoration at 08:14. It does not provide seconds or an independent measurement of the pause, so I do not report an exact duration. The walkthrough states that restoration occurs within the permitted window.</p>
+<div class="evidence-table-wrap" role="region" aria-labelledby="section-4" tabindex="0"><table class="evidence-table"><caption>Prove impact, restore, and stop</caption><thead><tr><th scope="col">Board time</th><th scope="col">Source</th><th scope="col">Destination</th><th scope="col">Recorded observation</th></tr></thead><tbody><tr><th scope="row">08:12</th><td><code>TBFC-LAPTOP-07</code></td><td><code>GRID-TRAIN-01</code></td><td>Approved test-account sign-in</td></tr><tr><th scope="row">08:13</th><td><code>GRID-TRAIN-01</code></td><td><code>10.10.24.19</code></td><td>Allowed communication, repeated three times</td></tr><tr><th scope="row">08:14</th><td><code>GRID-TRAIN-01</code></td><td><code>soc.wareville.local</code></td><td>Interruption recorded, then restored</td></tr></tbody></table></div>
+<p>These are scenario times; the date and timezone were not supplied. Once the approved proof exists and the heartbeat is restored, the stop condition is satisfied. Further exploration would require a new authorised objective and scope, rather than relying on access already obtained.</p>
+</section>
+<section aria-labelledby="section-5"><h2 id="section-5">Example finding for the owner</h2>
+<div class="evidence-table-wrap" role="region" aria-labelledby="section-5" tabindex="0"><table class="evidence-table"><caption>Example finding for the owner</caption><thead><tr><th scope="col">Report component</th><th scope="col">Evidence-bounded wording</th></tr></thead><tbody><tr><th scope="row">Finding</th><td>The approved grid-operator account could interrupt the training controller heartbeat in the simulated assessment.</td></tr><tr><th scope="row">Evidence</th><td>The supplied board record describes an interruption at 08:14 followed by restoration.</td></tr><tr><th scope="row">Impact</th><td>Misuse of an account with this capability could affect training-controller availability.</td></tr><tr><th scope="row">Recommendation</th><td>Review whether the account needs interruption privileges; brief operations staff and agree restoration checks before future exercises.</td></tr><tr><th scope="row">Limitation</th><td>The production grid, resident accounts, and other production systems were not tested. The record does not establish who caused the town-wide blackout.</td></tr></tbody></table></div>
+<p>The observed capability should be assessed against intended permissions. An operator performing an intended function is not automatically a software vulnerability. The useful question for the owner is whether that capability is appropriate for this role and adequately controlled.</p>
+</section>
+<section aria-labelledby="section-6"><h2 id="section-6">Skills and judgment practiced</h2>
+<ul><li>Translate a brief into a precise assessment objective, allowed route, permitted effect, and stop condition.</li><li>Use reconnaissance to reduce uncertainty before taking active steps.</li><li>Distinguish reachability from demonstrated impact and match each conclusion to its evidence.</li><li>Choose proportionate, reversible proof and include restoration in the test plan.</li><li>Separate observations, potential impact, recommendations, and limitations in a concise finding.</li><li>Reject scope expansion even when the technical opportunity exists.</li></ul>
+</section>
+<section aria-labelledby="section-7"><h2 id="section-7">Evidence to add next</h2>
+<p>Capture the approved brief, the board&#x27;s decision record, the healthy-heartbeat baseline, interruption and restoration observations, and a measured duration. Preserve confirmation that the stop condition was reached. These artifacts would make the reflection more reproducible without turning the exercise into a claim about production-system compromise.</p>
+</section>
+<section aria-labelledby="section-8"><h2 id="section-8">Attribution</h2>
+<p>Original portfolio summary based on the supplied TryHackMe Advent of Cyber 2026 Day 19 walkthrough. The official room subtitle and completion date were not supplied. No final flag is reproduced.</p>
+</section>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="page-wrap footer-inner">
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">0N</span><span>0DayNova<span class="brand-period">.</span></span></a>
+        <p class="mono">LEARN ETHICALLY. SHARE GENEROUSLY.</p>
+        <a class="back-top mono" href="#main">BACK TO TOP ↑</a>
+        <span class="footer-copy mono">© <span id="year">2025</span> 0DAYNOVA</span>
+      </div>
+    </footer>
+  </body>
+</html>
