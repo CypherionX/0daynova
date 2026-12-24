@@ -26,7 +26,7 @@ button { font: inherit; }
 .brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-family: var(--display); font-size: 19px; font-weight: 800; letter-spacing: -.8px; }
 .brand-mark { display: grid; width: 32px; height: 32px; place-items: center; background: var(--ink); color: var(--green); font: 500 11px var(--mono); letter-spacing: -1px; }
 .brand-period { color: #83b842; }
-.primary-nav { display: flex; align-items: center; gap: 35px; font-size: 13px; font-weight: 600; }
+.primary-nav { display: flex; align-items: center; gap: 22px; font-size: 13px; font-weight: 600; }
 .primary-nav a { text-decoration: none; transition: color .2s ease; }
 .primary-nav a:hover, .text-link:hover, .card-link:hover { color: #669b2b; }
 .primary-nav .nav-cta { padding: 12px 15px; border: 1px solid #c9cac0; }
