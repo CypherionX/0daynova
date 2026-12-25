@@ -9,5 +9,6 @@ Original lab summaries focused on evidence, investigation methods, and defensive
 | Advent of Cyber 2026, Day 18: living off the land | [Source notes](advent-of-cyber-2026-day-18.md) | [HTML page](../../advent-of-cyber-2026-day-18.html) |
 | Advent of Cyber 2026, Day 19: scope and safe proof | [Source notes](advent-of-cyber-2026-day-19.md) | [HTML page](../../advent-of-cyber-2026-day-19.html) |
 | Advent of Cyber 2026, Day 20: network reconnaissance | [Source notes](advent-of-cyber-2026-day-20.md) | [HTML page](../../advent-of-cyber-2026-day-20.html) |
+| Linux privilege escalation: sudo CVE-2025-32463 | [Source notes](sudo-cve-2025-32463.md) | [HTML page](../../sudo-cve-2025-32463.html) |
 
 Start a new entry with [template.md](template.md). Store redacted screenshots in [assets/images/tryhackme](../../assets/images/tryhackme/). See the [repository README](../../README.md) for publishing and HTML integration instructions.
