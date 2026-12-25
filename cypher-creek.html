@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A defensive case study of the Cypher Creek side quest, covering service discovery, application secrets, unsafe recovery workflows, and privileged automation.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="0DayNova">
+    <meta property="og:title" content="Cypher Creek: Lessons Across Application and Host Trust Boundaries">
+    <meta property="og:description" content="Five reported milestones, distinct security boundaries, and practical defensive lessons from a TryHackMe side quest.">
+    <link rel="canonical" href="https://0daynova.cypherionx.workers.dev/cypher-creek.html">
+    <meta property="og:url" content="https://0daynova.cypherionx.workers.dev/cypher-creek.html">
+    <meta name="twitter:card" content="summary">
+    <title>Cypher Creek: Application &amp; Host Trust Boundaries | 0DayNova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fieldnote.css">
+    <link rel="stylesheet" href="writeups.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="0DayNova home">
+        <span class="brand-mark" aria-hidden="true">0N</span>
+        <span>0DayNova<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#notes">Field notes</a>
+        <a href="news.html">News</a>
+        <a href="resources.html">Resources</a>
+        <a href="index.html#toolkit">Toolkit</a>
+        <a href="index.html#about">About</a>
+        <a class="nav-cta" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Find me on TryHackMe <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main" class="page-wrap fieldnote">
+      <a class="text-link" href="index.html#notes">&larr; All field notes</a>
+      <header class="fieldnote-header">
+        <p class="eyebrow">FIELD NOTE / 008 &middot; ADVENT OF CYBER 2026 &middot; SIDE QUEST</p>
+        <h1>Cypher Creek.<br>Follow the <span class="serif-italic">boundaries.</span></h1>
+        <p class="fieldnote-intro">A defensive case study of a ransom-portal challenge: service discovery, application trust, credential handling, and privileged maintenance. Connecting reported findings to concrete security improvements.</p>
+        <div class="fieldnote-meta mono"><span>PUBLISHED <time datetime="2026-12-25">DEC 25, 2026</time></span><span>WEB &amp; LINUX SECURITY</span><span>DEFENSIVE CASE STUDY</span></div>
+      </header>
+      <aside class="takeaway" aria-labelledby="takeaway-title"><p class="eyebrow" id="takeaway-title">THE KEY TAKEAWAY</p><p>Secure the entire path from application decisions to host automation. Fixing one boundary does not repair the permissions, secrets, and privileged inputs beyond it.</p></aside>
+      <div class="fieldnote-layout">
+        <aside class="study-scope">
+          <h2>Case brief</h2><p>TryHackMe<br>Cypher Creek<br>Advent of Cyber 2026 side quest</p>
+          <ul><li>Service discovery</li><li>Server-side trust</li><li>Safe recovery design</li><li>Credential management</li><li>Privileged automation</li></ul>
+          <a class="card-link" href="writeups/tryhackme/cypher-creek.md">Read Markdown source &nearr;</a>
+          <p class="source-note">Based on supplied transcript and follow-up notes. Five milestones are reported; evidence strength is discussed in the article.</p>
+          <a class="card-link" href="sudo-cve-2025-32463.html">Previous: sudo trust boundary &larr;</a>
+        </aside>
+        <article class="fieldnote-body" aria-label="Cypher Creek defensive case study">
+<section aria-labelledby="section-1"><h2 id="section-1">Executive summary</h2>
+<p>Cypher Creek begins with a simulated ransom portal and expands into a review of application trust, sensitive local files, account provisioning, and privileged maintenance. The notes record five flag milestones. My main takeaway is that weaknesses at several boundaries can compound: protecting the web front end is only one part of securing the service account and the host behind it.</p>
+<p>This entry focuses on findings, evidence quality, and remediation. It omits flags, credentials, session material, and reproducible authentication-bypass instructions.</p>
+</section>
+<section aria-labelledby="section-2"><h2 id="section-2">Scope and evidence</h2>
+<p>The room authorizes a single target machine through the VPN. Its rules explicitly exclude reliance on external services, platform brute force, and password spraying. The objectives are file recovery, access to the host behind the portal, and identification of its operator.</p>
+<p>The retained material includes scan output, application HTML, HTTP responses, and a later five-flag summary with walkthrough guidance. These support different levels of certainty. The vault response is directly visible in the transcript; the later account transitions are described by the summary rather than accompanied by complete identity captures. This distinction keeps the report&#x27;s conclusions tied to its evidence.</p>
+</section>
+<section aria-labelledby="section-3"><h2 id="section-3">Discover the actual service</h2>
+<div class="evidence-table-wrap" role="region" aria-labelledby="section-3" tabindex="0"><table class="evidence-table"><caption>Discover the actual service</caption><thead><tr><th scope="col">Port</th><th scope="col">Supplied observation</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">22/tcp</th><td>OpenSSH 9.6p1 Ubuntu 3ubuntu13.5</td><td>An SSH service is exposed; the banner alone does not establish a vulnerability.</td></tr><tr><th scope="row">31337/tcp</th><td>HTTP response with Werkzeug/3.1.9 and Python/3.12.3 headers</td><td>A web application is reachable on an unusual port, despite the scanner&#x27;s tentative <code>Elite?</code> label.</td></tr></tbody></table></div>
+<p>The web page identifies itself as the Cypher Creek Ransom Portal and presents a browser game. The useful lesson is to interpret the response, rather than treating a port-number label as definitive service identification.</p>
+<p>The later notes show an SSH rejection offering public-key authentication. That describes the methods offered for the observed connection; it does not establish a successful SSH login or the server&#x27;s complete authentication policy.</p>
+</section>
+<section aria-labelledby="section-4"><h2 id="section-4">Review the trust boundaries</h2>
+<div class="evidence-table-wrap" role="region" aria-labelledby="section-4" tabindex="0"><table class="evidence-table"><caption>Review the trust boundaries</caption><thead><tr><th scope="col">Area</th><th scope="col">Weakness reported in the notes</th><th scope="col">Defensive response</th></tr></thead><tbody><tr><th scope="row">Application trust</th><td>Authentication material delivered to the browser</td><td>Keep server secrets on trusted infrastructure, rotate exposed material, and invalidate affected sessions.</td></tr><tr><th scope="row">Recovery functionality</th><td>Request data reaches a shell-backed operation</td><td>Prefer constrained APIs over shell command construction, validate expected input, and minimize service privileges.</td></tr><tr><th scope="row">Local application files</th><td>Operational notes disclose sensitive information</td><td>Remove secrets from source and comments, restrict access, and review affected credentials.</td></tr><tr><th scope="row">Account provisioning</th><td>Password generation is predictable</td><td>Use established credential-management mechanisms and cryptographically secure randomness for generated credentials.</td></tr><tr><th scope="row">Privileged maintenance</th><td>A higher-privilege runner trusts lower-privilege writable material</td><td>Enforce ownership and write restrictions across the boundary and tightly control privileged job inputs.</td></tr></tbody></table></div>
+<p>These recommendations address separate weaknesses. A server-side validation fix does not repair unsafe process invocation, and strong credentials do not make a privileged maintenance job safe when its inputs remain writable by an untrusted account.</p>
+</section>
+<section aria-labelledby="section-5"><h2 id="section-5">State the result precisely</h2>
+<p>The supplied transcript includes an HTTP 200 response containing the vault page. This supports successful page access for the captured session. The summary then lists all five flags and describes progression through local accounts to root.</p>
+<p>The retained evidence does not contain complete command-and-output records for every later transition. Accordingly, this case study records those stages as reported results. It does not claim independent verification of root identity, restoration of resident files, identification of the operator, or removal of persistence.</p>
+<p>The distinction matters in a portfolio: a flag is a challenge milestone, while a professional finding needs an observation that supports its access and impact claims.</p>
+</section>
+<section aria-labelledby="section-6"><h2 id="section-6">What I learned</h2>
+<ul><li>Read protocol responses and application behavior instead of relying on scanner labels alone.</li><li>Identify which component makes an authoritative access decision and where secrets are exposed.</li><li>Review web processes, local file access, credential handling, and maintenance jobs as separate security boundaries.</li><li>Match each reported account transition to identity and permissions evidence.</li><li>Distinguish successful page access, host access, data recovery, and attribution rather than combining them into one claim.</li></ul>
+</section>
+<section aria-labelledby="section-7"><h2 id="section-7">Evidence and remediation follow-through</h2>
+<p>A stronger retained record would include redacted recovery requests and responses, identity output at each claimed account level, relevant file ownership and permissions, and the privileged maintenance configuration. Recovery and cleanup outcomes should be recorded separately when observed.</p>
+<p>For remediation validation, confirm that authoritative decisions stay server-side, exposed secrets and affected credentials are replaced, request data cannot become shell syntax, and lower-privilege accounts cannot alter privileged job inputs. Validate each control in the approved lab without assuming that correcting one weakness resolves the others.</p>
+</section>
+<section aria-labelledby="section-8"><h2 id="section-8">Attribution</h2>
+<p>Original defensive summary based on the supplied TryHackMe Cypher Creek side-quest story, transcript, and follow-up notes. Flag values, keys, session cookies, and temporary target addresses are excluded.</p>
+</section>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="page-wrap footer-inner">
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">0N</span><span>0DayNova<span class="brand-period">.</span></span></a>
+        <p class="mono">LEARN ETHICALLY. SHARE GENEROUSLY.</p>
+        <a class="back-top mono" href="#main">BACK TO TOP ↑</a>
+        <span class="footer-copy mono">© <span id="year">2025</span> 0DAYNOVA</span>
+      </div>
+    </footer>
+  </body>
+</html>
