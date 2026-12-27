@@ -34,3 +34,18 @@ The News page is a static, search-indexable roundup generated daily from the RSS
 The GitHub Actions workflow in `.github/workflows/update-news.yml` runs `scripts/update_news.py`, commits changed headlines to `main`, and lets the connected Cloudflare Pages project deploy the update. You can also run the workflow manually from the repository's **Actions** tab. If its commit step is denied, check **Settings → Actions → General → Workflow permissions** and allow read/write access to repository contents.
 
 The generator uses only Python's standard library. If every feed is unavailable, it fails without replacing the current News page. Review feed availability and attribution if you change the configured sources.
+
+## Courses and completion certificates
+
+Open `courses.html` for four original courses: cryptography, network security, log analysis, and digital forensics. Each course has three lessons, a self-attested practical exercise, and five assessment questions. Learners must review every lesson, attest to both practice outcomes, and score at least 4/5 to earn that course's completion record.
+
+`certificate-program.html` unlocks the final assessment after all four courses are complete. Learners review its three case sections, write and attest to an incident brief, and score at least 7/8 to earn the **0DayNova Cybersecurity Foundations** completion certificate.
+
+Progress, best scores, and certificate names are stored under `0daynova.learning.v1` in localStorage. No server receives learner information. If storage is unavailable, the page warns the learner and supports printing during the current visit. Clearing site data or using another device loses the local records. A certificate's record link works only in the browser containing that record. There is no public verification service, identity verification, instructor marking, or proctoring. Certificates clearly state that they are independent completion records, not accredited professional certifications. Assessment keys are delivered to the browser; this is intentionally a self-paced learning program, not a secure examination system.
+
+Learners use **Print / Save as PDF** to retain a certificate, or copy a completion summary for a portfolio. `certificate.html` displays an eligible saved record, with a helpful missing-record state. Resetting a course clears that course's local certificate and dependent capstone progress. Retries preserve the best score.
+
+Curriculum lives in `content/courses.json`. Run `python scripts/build_courses.py` after editing it to rebuild the static course pages and `course-data.js`. Lessons remain readable without JavaScript; scoring and records require it. Increment the curriculum version when changed requirements should invalidate old browser progress. `course-state.js` contains completion and record rules, `courses.js` controls browser behavior, and `courses.css` includes responsive and certificate print styles.
+
+Validation: `node --test tests/course-state.test.js` checks thresholds, prerequisites, persistence normalization, record issuance, and reset behavior. Browser checks also exercise the complete learning-to-certificate flow and blocked-storage behavior. Serve with `python -m http.server 8765 --bind 127.0.0.1` for consistent localStorage behavior during development.
+
