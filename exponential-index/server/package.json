@@ -1,0 +1,1 @@
+{"name":"0daynova-research-admin","private":true,"type":"module","scripts":{"test":"node --test worker.test.mjs","check":"node --check worker.mjs","deploy":"wrangler deploy --config wrangler.jsonc"},"dependencies":{"jose":"6.3.1"},"devDependencies":{"wrangler":"4.177.0"}}

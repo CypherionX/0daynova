@@ -1,0 +1,236 @@
+{
+  "id": "output-per-worker-9a3e8b666751843c",
+  "metric_id": "output-per-worker",
+  "retrieved_at": "2026-12-28T21:03:48+00:00",
+  "publication_date": null,
+  "content_hash": "9a3e8b666751843c52f873a836c8c36da78b7588c9c4cc5f0cea7f885673c413",
+  "supersedes": null,
+  "metadata": {
+    "url": "https://api.worldbank.org/v2/country/WLD/indicator/SL.GDP.PCAP.EM.KD?format=json&per_page=1000",
+    "retrieved_at": "2026-12-28T21:03:48+00:00",
+    "checked_at": "2026-12-28T21:03:48+00:00",
+    "checked_epoch": 1798491828.9219937,
+    "etag": null,
+    "last_modified": "Mon, 28 Dec 2026 05:56:52 GMT",
+    "sha256": "b6fd20870d381664ab062417ef54761d78aa00ffd2fc1b4101e91299f60b4bad",
+    "rate_limit": null,
+    "rate_interval": null,
+    "cache": "fresh",
+    "source_updated_at": "2026-12-16",
+    "original_provider": "Staff estimates, World Bank (WB), note: Estimates are based on employment, population, GDP, and PPP data obtained from International Labour Organization, United Nations Population Division, Eurostat, OECD, and World Bank., type: estimates based on external database;\nInternational Labour Organization (ILO);\nUnited Nations (UN), publisher: UN Population Division;\nEurostat (ESTAT);\nOrganisation for Economic Co-operation and Development (OECD);\nWorld Development Indicators database, World Bank (WB)",
+    "source_definition": "GDP per person employed is gross domestic product (GDP) divided by total employment in the economy. Purchasing power parity (PPP) GDP is GDP converted to 2021 constant international dollars using PPP rates. An international dollar has the same purchasing power over GDP that a U.S. dollar has in the United States.",
+    "verification_status": "source_validated"
+  },
+  "observations": [
+    {
+      "year": 1991,
+      "value": 27079.7616029167,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 1992,
+      "value": 27028.260138547,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 1993,
+      "value": 27122.7360005147,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 1994,
+      "value": 27439.5555665837,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 1995,
+      "value": 27850.671955764,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 1996,
+      "value": 28412.1714533779,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 1997,
+      "value": 29012.5007557962,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 1998,
+      "value": 29242.59371863,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 1999,
+      "value": 29747.4939754126,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2000,
+      "value": 30559.4695910808,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2001,
+      "value": 30838.2554358611,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2002,
+      "value": 31277.6986986134,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2003,
+      "value": 31931.041537801,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2004,
+      "value": 32955.1430460604,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2005,
+      "value": 33869.8874494719,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2006,
+      "value": 35053.1510835833,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2007,
+      "value": 36313.5424625187,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2008,
+      "value": 36926.6682016656,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2009,
+      "value": 36525.130267266,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2010,
+      "value": 37960.7966577578,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2011,
+      "value": 38944.9664009811,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2012,
+      "value": 39746.4465694454,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2013,
+      "value": 40574.9992106336,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2014,
+      "value": 41490.87155196,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2015,
+      "value": 42394.8865985112,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2016,
+      "value": 43270.0413192812,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2017,
+      "value": 44436.4310836252,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2018,
+      "value": 45493.7681448685,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2019,
+      "value": 46245.5540951656,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2020,
+      "value": 45886.837761139,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2021,
+      "value": 47455.0850810832,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2022,
+      "value": 48037.5313530342,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2023,
+      "value": 48625.6921457651,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2024,
+      "value": 49668.1246396595,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2025,
+      "value": 50918.7524168109,
+      "source_url": "https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?locations=1W",
+      "publication_date": null
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "broadband-8d8e7eab6a04df55",
+  "metric_id": "broadband",
+  "retrieved_at": "2026-12-28T21:03:47+00:00",
+  "publication_date": null,
+  "content_hash": "8d8e7eab6a04df557365c3c00e69b65fcb25f9d336afbc21147a9d587ada2289",
+  "supersedes": null,
+  "metadata": {
+    "url": "https://api.worldbank.org/v2/country/WLD/indicator/IT.NET.BBND.P2?format=json&per_page=1000",
+    "retrieved_at": "2026-12-28T21:03:47+00:00",
+    "checked_at": "2026-12-28T21:03:47+00:00",
+    "checked_epoch": 1798491827.243006,
+    "etag": null,
+    "last_modified": "Mon, 28 Dec 2026 21:03:46 GMT",
+    "sha256": "caa9b06f2cff624fd61f41f58bf6e6a2b2bb9c313cc938fbc9c6390604323891",
+    "rate_limit": null,
+    "rate_interval": null,
+    "cache": "fresh",
+    "source_updated_at": "2026-12-16",
+    "original_provider": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+    "source_definition": "Fixed broadband subscriptions refers to fixed subscriptions to high-speed access to the public Internet (a TCP/IP connection), at downstream speeds equal to, or greater than, 256 kbit/s. This includes cable modem, DSL, fiber-to-the-home/building, other fixed (wired)-broadband subscriptions, satellite broadband and terrestrial fixed wireless broadband. This total is measured irrespective of the method of payment. It excludes subscriptions that have access to data communications (including the Internet) via mobile-cellular networks. It should include fixed WiMAX and any other fixed wireless technologies. It includes both residential subscriptions and subscriptions for organizations.",
+    "verification_status": "source_validated"
+  },
+  "observations": [
+    {
+      "year": 2005,
+      "value": 3.4,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2006,
+      "value": 4.3,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2007,
+      "value": 5.2,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2008,
+      "value": 6.1,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2009,
+      "value": 6.9,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2010,
+      "value": 7.6,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2011,
+      "value": 8.6,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2012,
+      "value": 9.2,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2013,
+      "value": 9.7,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2014,
+      "value": 10.1,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2015,
+      "value": 11.3,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2016,
+      "value": 12.2,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2017,
+      "value": 13.5,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2018,
+      "value": 14.0,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2019,
+      "value": 14.7,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2020,
+      "value": 15.6,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2021,
+      "value": 16.8,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2022,
+      "value": 17.8,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2023,
+      "value": 18.6,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2024,
+      "value": 19.4,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    },
+    {
+      "year": 2025,
+      "value": 20.1,
+      "source_url": "https://data.worldbank.org/indicator/IT.NET.BBND.P2?locations=1W",
+      "publication_date": null
+    }
+  ]
+}

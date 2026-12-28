@@ -1,0 +1,431 @@
+{
+  "id": "training-compute-abe0e77a841049ab",
+  "metric_id": "training-compute",
+  "retrieved_at": "2026-12-28T21:03:44+00:00",
+  "publication_date": null,
+  "content_hash": "abe0e77a841049ab7976d7d32adcf890153ad687dcc36250e22f768ad33e0dcc",
+  "supersedes": null,
+  "metadata": {
+    "url": "https://epoch.ai/data/notable_ai_models.csv",
+    "retrieved_at": "2026-12-28T21:03:44+00:00",
+    "checked_at": "2026-12-28T21:03:44+00:00",
+    "checked_epoch": 1798491824.067242,
+    "etag": "\"177493389002faf4632d2fd16451e3cd\"",
+    "last_modified": null,
+    "sha256": "4ab96f34b676e343158cdb1fd6fa3a51ba8a26a839a1d46aa61a30c9d64ee0fc",
+    "rate_limit": null,
+    "rate_interval": null,
+    "cache": "fresh",
+    "verification_status": "source_validated"
+  },
+  "observations": [
+    {
+      "year": 1950,
+      "value": 40.0,
+      "publication_date": "1950-07-02",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Theseus",
+      "estimated": true
+    },
+    {
+      "year": 1957,
+      "value": 694894.9377361819,
+      "publication_date": "1957-01-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Perceptron Mark I",
+      "estimated": true
+    },
+    {
+      "year": 1959,
+      "value": 600000000.0,
+      "publication_date": "1959-02-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Pandemonium (morse)",
+      "estimated": true
+    },
+    {
+      "year": 1960,
+      "value": 720000000.0,
+      "publication_date": "1960-03-30",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Perceptron (1960)",
+      "estimated": true
+    },
+    {
+      "year": 1962,
+      "value": 1559250.0,
+      "publication_date": "1962-06-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Linear Decision Functions",
+      "estimated": true
+    },
+    {
+      "year": 1963,
+      "value": 22500000.0,
+      "publication_date": "1963-01-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Print Recognition Logic",
+      "estimated": true
+    },
+    {
+      "year": 1965,
+      "value": 1080000.0,
+      "publication_date": "1965-10-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Heuristic Reinforcement Learning",
+      "estimated": true
+    },
+    {
+      "year": 1966,
+      "value": 105917060.0,
+      "publication_date": "1966-11-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "LTE speaker verification system",
+      "estimated": true
+    },
+    {
+      "year": 1975,
+      "value": 5184000.0,
+      "publication_date": "1975-09-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Cognitron",
+      "estimated": true
+    },
+    {
+      "year": 1980,
+      "value": 273738240.0,
+      "publication_date": "1980-04-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Neocognitron",
+      "estimated": true
+    },
+    {
+      "year": 1983,
+      "value": 324000000.0,
+      "publication_date": "1983-09-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "ASE+ACE",
+      "estimated": true
+    },
+    {
+      "year": 1986,
+      "value": 673920000.0,
+      "publication_date": "1986-10-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "MLP with back-propagation",
+      "estimated": true
+    },
+    {
+      "year": 1987,
+      "value": 28328002560.0,
+      "publication_date": "1987-06-06",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "NetTalk (transcription)",
+      "estimated": true
+    },
+    {
+      "year": 1988,
+      "value": 296425000.0,
+      "publication_date": "1988-08-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "MLN-ASR",
+      "estimated": true
+    },
+    {
+      "year": 1989,
+      "value": 1496338054440.0,
+      "publication_date": "1989-12-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Zip CNN",
+      "estimated": true
+    },
+    {
+      "year": 1990,
+      "value": 78775200000.0,
+      "publication_date": "1990-10-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "SexNet compression",
+      "estimated": true
+    },
+    {
+      "year": 1991,
+      "value": 75474000000.0,
+      "publication_date": "1991-12-02",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Weight Decay",
+      "estimated": true
+    },
+    {
+      "year": 1992,
+      "value": 18232157622832.703,
+      "publication_date": "1992-05-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "TD-Gammon",
+      "estimated": true
+    },
+    {
+      "year": 1993,
+      "value": 12869570138112.0,
+      "publication_date": "1993-08-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Siamese-TDNN",
+      "estimated": true
+    },
+    {
+      "year": 1994,
+      "value": 18621900000000.0,
+      "publication_date": "1994-12-02",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Predictive Coding NN",
+      "estimated": true
+    },
+    {
+      "year": 1995,
+      "value": 195544800000.0,
+      "publication_date": "1995-11-27",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "LISSOM",
+      "estimated": true
+    },
+    {
+      "year": 1996,
+      "value": 881733600000.0,
+      "publication_date": "1996-06-03",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "MUSIC perceptron",
+      "estimated": true
+    },
+    {
+      "year": 1997,
+      "value": 31512000000000.0,
+      "publication_date": "1997-11-15",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "LSTM",
+      "estimated": true
+    },
+    {
+      "year": 1998,
+      "value": 2810937600000.0,
+      "publication_date": "1998-11-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "LeNet-5",
+      "estimated": true
+    },
+    {
+      "year": 1999,
+      "value": 8013600000000.0,
+      "publication_date": "1999-06-02",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "RECONTRA-categorized",
+      "estimated": true
+    },
+    {
+      "year": 2000,
+      "value": 6339000000000000.0,
+      "publication_date": "2000-11-28",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Neural LM",
+      "estimated": true
+    },
+    {
+      "year": 2001,
+      "value": 63000000000000.0,
+      "publication_date": "2001-12-08",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Decision tree (classification)",
+      "estimated": true
+    },
+    {
+      "year": 2003,
+      "value": 1666869200000000.0,
+      "publication_date": "2003-03-15",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "NPLM (AP News)",
+      "estimated": true
+    },
+    {
+      "year": 2004,
+      "value": 2782080000000000.0,
+      "publication_date": "2004-12-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "LMICA",
+      "estimated": true
+    },
+    {
+      "year": 2005,
+      "value": 115848000000000.0,
+      "publication_date": "2005-01-06",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Hierarchical LM",
+      "estimated": true
+    },
+    {
+      "year": 2006,
+      "value": 745200000000000.0,
+      "publication_date": "2006-06-17",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "SVM-CNN",
+      "estimated": true
+    },
+    {
+      "year": 2007,
+      "value": 1.4494464e+18,
+      "publication_date": "2007-06-22",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "SB-LM",
+      "estimated": true
+    },
+    {
+      "year": 2008,
+      "value": 1614600000.0,
+      "publication_date": "2008-12-09",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "GNN",
+      "estimated": true
+    },
+    {
+      "year": 2009,
+      "value": 4181852160000000.0,
+      "publication_date": "2009-11-22",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "LCNP MNIST",
+      "estimated": true
+    },
+    {
+      "year": 2010,
+      "value": 5.396e+16,
+      "publication_date": "2010-09-26",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "RNN LM",
+      "estimated": true
+    },
+    {
+      "year": 2011,
+      "value": 5.2e+16,
+      "publication_date": "2011-09-18",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "CNN Committee (MNIST)",
+      "estimated": true
+    },
+    {
+      "year": 2012,
+      "value": 6e+17,
+      "publication_date": "2012-07-12",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Unsupervised High-level Feature Learner",
+      "estimated": true
+    },
+    {
+      "year": 2013,
+      "value": 2.612736e+18,
+      "publication_date": "2013-01-16",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "DistBelief NNLM",
+      "estimated": true
+    },
+    {
+      "year": 2014,
+      "value": 2.97600000001e+20,
+      "publication_date": "2014-12-03",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "SNM-skip",
+      "estimated": true
+    },
+    {
+      "year": 2015,
+      "value": 3.8e+20,
+      "publication_date": "2015-10-01",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "AlphaGo Fan",
+      "estimated": true
+    },
+    {
+      "year": 2016,
+      "value": 6.620000000001e+21,
+      "publication_date": "2016-09-26",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "GNMT",
+      "estimated": true
+    },
+    {
+      "year": 2017,
+      "value": 8.43e+20,
+      "publication_date": "2017-07-10",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "JFT",
+      "estimated": true
+    },
+    {
+      "year": 2018,
+      "value": 8.74395e+21,
+      "publication_date": "2018-05-02",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "ResNeXt-101 32x48d",
+      "estimated": true
+    },
+    {
+      "year": 2019,
+      "value": 1.0773400001e+23,
+      "publication_date": "2019-10-30",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "AlphaStar",
+      "estimated": true
+    },
+    {
+      "year": 2020,
+      "value": 3.14e+23,
+      "publication_date": "2020-05-28",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "GPT-3 175B (davinci)",
+      "estimated": true
+    },
+    {
+      "year": 2021,
+      "value": 2.047e+24,
+      "publication_date": "2021-09-03",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "FLAN 137B",
+      "estimated": true
+    },
+    {
+      "year": 2022,
+      "value": 2.7415e+24,
+      "publication_date": "2022-06-29",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Minerva (540B)",
+      "estimated": true
+    },
+    {
+      "year": 2023,
+      "value": 5.0000000001e+25,
+      "publication_date": "2023-12-06",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Gemini 1.0 Ultra",
+      "estimated": true
+    },
+    {
+      "year": 2024,
+      "value": 3.8e+25,
+      "publication_date": "2024-07-23",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Llama 3.1-405B",
+      "estimated": true
+    },
+    {
+      "year": 2025,
+      "value": 3.00001e+26,
+      "publication_date": "2025-07-09",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "Grok 4",
+      "estimated": true
+    },
+    {
+      "year": 2026,
+      "value": 9.4e+26,
+      "publication_date": "2026-09-03",
+      "source_url": "https://epoch.ai/data/ai-models",
+      "source_detail": "GPT-6 Astra",
+      "estimated": true
+    }
+  ]
+}

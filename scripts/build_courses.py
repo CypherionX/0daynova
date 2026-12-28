@@ -38,7 +38,7 @@ def shell(title, description, body, unit=None):
     <a class="brand" href="index.html" aria-label="0DayNova home"><span class="brand-mark" aria-hidden="true">0N</span><span>0DayNova<span class="brand-period">.</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Toggle navigation</span><span></span><span></span></button>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-      <a href="index.html#notes">Field notes</a><a href="news.html">News</a><a href="resources.html">Resources</a><a href="courses.html" aria-current="{('page' if title == 'Courses & Completion Certificates' else 'true')}">Courses</a><a href="index.html#toolkit">Toolkit</a><a href="index.html#about">About</a>
+      <a href="index.html#notes">Field notes</a><a href="news.html">News</a><a href="resources.html">Resources</a><a href="exponential-index.html">Exponential Index</a><a href="courses.html" aria-current="{('page' if title == 'Courses & Completion Certificates' else 'true')}">Courses</a><a href="index.html#toolkit">Toolkit</a><a href="index.html#about">About</a>
     </nav>
   </header>
   <main id="main" class="page-wrap academy">{body}</main>

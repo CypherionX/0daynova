@@ -49,3 +49,7 @@ Curriculum lives in `content/courses.json`. Run `python scripts/build_courses.py
 
 Validation: `node --test tests/course-state.test.js` checks thresholds, prerequisites, persistence normalization, record issuance, and reset behavior. Browser checks also exercise the complete learning-to-certificate flow and blocked-storage behavior. Serve with `python -m http.server 8765 --bind 127.0.0.1` for consistent localStorage behavior during development.
 
+
+## Exponential Index
+
+Open `exponential-index.html` through a local HTTP server. The evidence-first research observatory uses versioned public datasets, transparent model comparisons, original SVG charts, an immutable prediction registry and explicit editorial review. See [implementation plan](exponential-index/IMPLEMENTATION.md) and [operations](exponential-index/OPERATIONS.md) for tested coverage, scheduling, backups and the optional unconfigured Cloudflare Access/D1 administration service.

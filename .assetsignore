@@ -1,0 +1,14 @@
+.git/**
+.agents/**
+.codex/**
+.aws/**
+**/node_modules/**
+**/__pycache__/**
+**/.cache/**
+**/.dev.vars
+**/.env*
+exponential-index/server/**
+exponential-index/review-drafts/**
+drafts/**
+tests/**
+.github/**

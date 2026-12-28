@@ -1,0 +1,24 @@
+{
+  "id": "2026-W53",
+  "created_at": "2026-12-28T21:15:48+00:00",
+  "status": "automated descriptive summary",
+  "metrics": 6,
+  "observation_count": 196,
+  "publication_discoveries": 12,
+  "source_errors": 1,
+  "change_alerts": [
+    {
+      "metric": "training-compute",
+      "year": 2026,
+      "percent": 213.33228889237031,
+      "note": "Latest consecutive observations differ by at least 25%; descriptive review threshold, not a significance test."
+    },
+    {
+      "metric": "ic3-losses",
+      "year": 2024,
+      "percent": 32.800000000000004,
+      "note": "Latest consecutive observations differ by at least 25%; descriptive review threshold, not a significance test."
+    }
+  ],
+  "note": "Snapshot coverage and mechanical change prompts; discoveries are unreviewed. No inference of technological acceleration or weekly observation frequency."
+}

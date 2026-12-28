@@ -1,0 +1,50 @@
+[
+  {
+    "id": "energy-datacenters",
+    "from": "energy",
+    "to": "data-centers",
+    "kind": "Engineering dependency",
+    "confidence": "Documented dependency; magnitude not estimated",
+    "description": "AI data centres require electricity. Supply and grid capacity constrain deployment; this edge does not quantify the effect.",
+    "source": "https://www.iea.org/reports/energy-and-ai",
+    "constraints": [
+      "Grid connections",
+      "Electricity supply",
+      "Capital",
+      "Cooling"
+    ],
+    "strength": null
+  },
+  {
+    "id": "datacenters-ai",
+    "from": "data-centers",
+    "to": "ai-compute",
+    "kind": "Infrastructure dependency",
+    "confidence": "Documented dependency; magnitude not estimated",
+    "description": "Data centre infrastructure supports AI workloads. More infrastructure does not by itself establish a capability gain.",
+    "source": "https://www.iea.org/reports/energy-and-ai",
+    "constraints": [
+      "Semiconductor supply",
+      "Capital",
+      "Energy",
+      "Engineering bottlenecks"
+    ],
+    "strength": null
+  },
+  {
+    "id": "ai-energy",
+    "from": "ai-capabilities",
+    "to": "energy",
+    "kind": "Research hypothesis",
+    "confidence": "Potential feedback, not a measured causal effect",
+    "description": "AI may support energy optimisation; deployment, regulation and independent evaluation determine realised benefits.",
+    "source": "https://www.iea.org/reports/energy-and-ai",
+    "constraints": [
+      "Validation",
+      "Adoption",
+      "Regulation",
+      "Economic viability"
+    ],
+    "strength": null
+  }
+]

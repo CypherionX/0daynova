@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "0daynova",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "0daynova-research",
+      "database_id": "REPLACE_WITH_EXISTING_OR_NEW_DATABASE_ID"
+    }
+  ],
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://REPLACE.cloudflareaccess.com",
+    "ACCESS_AUD": "REPLACE_WITH_ACCESS_APPLICATION_AUDIENCE",
+    "ADMIN_EMAILS": "REPLACE_WITH_YOUR_EMAIL",
+    "ALLOWED_ORIGIN": "https://0daynova.cypherionx.workers.dev"
+  },
+  "assets": {
+    "directory": "../..",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/exponential-index/api/*"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ic3-losses-8268443c642b650a",
+  "metric_id": "ic3-losses",
+  "retrieved_at": "2026-12-28T21:04:09+00:00",
+  "publication_date": "2025-04-23",
+  "content_hash": "8268443c642b650a0f7e30c917755859254758b9b137b8490a18b9e06367a538",
+  "supersedes": null,
+  "metadata": {
+    "retrieved_at": "2026-12-28T21:04:09+00:00",
+    "checked_at": "2026-12-28T21:04:09+00:00",
+    "sha256": "ccf43f5ef5141a036d861ac64056c3851bcf46b11adc17b38b1e43b80291f447",
+    "review_note": "2024 report page 4 and 2023 report introduction; rounded headline amounts transcribed from official reports. Newer reports require a separate reviewed import.",
+    "publication_date": "2025-04-23",
+    "verification_status": "manually_verified"
+  },
+  "observations": [
+    {
+      "year": 2023,
+      "value": 12.5,
+      "source_url": "https://www.ic3.gov/AnnualReport/Reports/2023_IC3Report.pdf",
+      "publication_date": "2024-03-06"
+    },
+    {
+      "year": 2024,
+      "value": 16.6,
+      "source_url": "https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
+      "publication_date": "2025-04-23"
+    }
+  ]
+}

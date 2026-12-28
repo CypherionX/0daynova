@@ -1,0 +1,1370 @@
+[
+  {
+    "id": "d648544962668f7a956ca32e",
+    "metric_id": "training-compute",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "conservative",
+    "value": 9.4e+26,
+    "unit": "FLOP",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "e179c04bb21bde503fd5e671",
+    "version_id": "training-compute-abe0e77a841049ab",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "742954794dd210cca65ecb1e",
+    "metric_id": "training-compute",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "baseline",
+    "value": 9.4e+26,
+    "unit": "FLOP",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "e179c04bb21bde503fd5e671",
+    "version_id": "training-compute-abe0e77a841049ab",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "024a5a9f43aa1cc51c3191c6",
+    "metric_id": "training-compute",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "accelerated",
+    "value": 9.4e+26,
+    "unit": "FLOP",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "e179c04bb21bde503fd5e671",
+    "version_id": "training-compute-abe0e77a841049ab",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "30e06a3fee1dd8b6c353a373",
+    "metric_id": "training-compute",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "conservative",
+    "value": 9.4e+26,
+    "unit": "FLOP",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "e179c04bb21bde503fd5e671",
+    "version_id": "training-compute-abe0e77a841049ab",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "4d7550d8f3acd28b7e3867e6",
+    "metric_id": "training-compute",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "baseline",
+    "value": 9.4e+26,
+    "unit": "FLOP",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "e179c04bb21bde503fd5e671",
+    "version_id": "training-compute-abe0e77a841049ab",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "d8ac6ac929894f3e528ef8e0",
+    "metric_id": "training-compute",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "accelerated",
+    "value": 9.4e+26,
+    "unit": "FLOP",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "e179c04bb21bde503fd5e671",
+    "version_id": "training-compute-abe0e77a841049ab",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "ead716a7531b401f487c01a3",
+    "metric_id": "training-compute",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "conservative",
+    "value": 9.4e+26,
+    "unit": "FLOP",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "e179c04bb21bde503fd5e671",
+    "version_id": "training-compute-abe0e77a841049ab",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "8b68fdb73fa110a2db6dea3f",
+    "metric_id": "training-compute",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "baseline",
+    "value": 9.4e+26,
+    "unit": "FLOP",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "e179c04bb21bde503fd5e671",
+    "version_id": "training-compute-abe0e77a841049ab",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "2eb8917779e586a758349040",
+    "metric_id": "training-compute",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "accelerated",
+    "value": 9.4e+26,
+    "unit": "FLOP",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "e179c04bb21bde503fd5e671",
+    "version_id": "training-compute-abe0e77a841049ab",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "ba39827bdb5cc961f96899cb",
+    "metric_id": "model-parameters",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "conservative",
+    "value": 18499013940252.195,
+    "unit": "parameters",
+    "range": null,
+    "confidence_level": null,
+    "model": "exponential",
+    "model_id": "6afb05da6e9f24f6edb098eb",
+    "version_id": "model-parameters-15ff9e9c2e326c84",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "20faa8e640149a18f97fee86",
+    "metric_id": "model-parameters",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "baseline",
+    "value": 28965023233753.664,
+    "unit": "parameters",
+    "range": null,
+    "confidence_level": null,
+    "model": "exponential",
+    "model_id": "6afb05da6e9f24f6edb098eb",
+    "version_id": "model-parameters-15ff9e9c2e326c84",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "4892ca883f8e0280efeb9254",
+    "metric_id": "model-parameters",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "accelerated",
+    "value": 39431032527255.125,
+    "unit": "parameters",
+    "range": null,
+    "confidence_level": null,
+    "model": "exponential",
+    "model_id": "6afb05da6e9f24f6edb098eb",
+    "version_id": "model-parameters-15ff9e9c2e326c84",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "5cbc53fca515151f8e3b93a4",
+    "metric_id": "model-parameters",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "conservative",
+    "value": 271296746714599.22,
+    "unit": "parameters",
+    "range": null,
+    "confidence_level": null,
+    "model": "exponential",
+    "model_id": "6afb05da6e9f24f6edb098eb",
+    "version_id": "model-parameters-15ff9e9c2e326c84",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "32d99ceec678c16c9e520c63",
+    "metric_id": "model-parameters",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "baseline",
+    "value": 450294577857665.4,
+    "unit": "parameters",
+    "range": null,
+    "confidence_level": null,
+    "model": "exponential",
+    "model_id": "6afb05da6e9f24f6edb098eb",
+    "version_id": "model-parameters-15ff9e9c2e326c84",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "7c6f6379d3b31e70a033d838",
+    "metric_id": "model-parameters",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "accelerated",
+    "value": 629292409000731.5,
+    "unit": "parameters",
+    "range": null,
+    "confidence_level": null,
+    "model": "exponential",
+    "model_id": "6afb05da6e9f24f6edb098eb",
+    "version_id": "model-parameters-15ff9e9c2e326c84",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "9a61dfa13c4e862080fa24a3",
+    "metric_id": "model-parameters",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "conservative",
+    "value": 1.0151189987583027e+18,
+    "unit": "parameters",
+    "range": null,
+    "confidence_level": null,
+    "model": "exponential",
+    "model_id": "6afb05da6e9f24f6edb098eb",
+    "version_id": "model-parameters-15ff9e9c2e326c84",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "2a6d46d065f0cbe773545900",
+    "metric_id": "model-parameters",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "baseline",
+    "value": 1.691863131263838e+18,
+    "unit": "parameters",
+    "range": null,
+    "confidence_level": null,
+    "model": "exponential",
+    "model_id": "6afb05da6e9f24f6edb098eb",
+    "version_id": "model-parameters-15ff9e9c2e326c84",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "495e05ec399c7f030f94248f",
+    "metric_id": "model-parameters",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "accelerated",
+    "value": 2.368607263769373e+18,
+    "unit": "parameters",
+    "range": null,
+    "confidence_level": null,
+    "model": "exponential",
+    "model_id": "6afb05da6e9f24f6edb098eb",
+    "version_id": "model-parameters-15ff9e9c2e326c84",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "epoch",
+      "training_start": 2007,
+      "training_end": 2026
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "cbd8d73f3d08db214532131a",
+    "metric_id": "renewable-electricity",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "conservative",
+    "value": 27.8380722078159,
+    "unit": "% of electricity output",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "eae81922cd0b8d0dbaae213a",
+    "version_id": "renewable-electricity-a0c080123303e194",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2002,
+      "training_end": 2021
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "f213a7c32e2a2c9f89b8d76c",
+    "metric_id": "renewable-electricity",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "baseline",
+    "value": 27.8380722078159,
+    "unit": "% of electricity output",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "eae81922cd0b8d0dbaae213a",
+    "version_id": "renewable-electricity-a0c080123303e194",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2002,
+      "training_end": 2021
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "b32a3ed2f642fa333faa22b2",
+    "metric_id": "renewable-electricity",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "accelerated",
+    "value": 27.8380722078159,
+    "unit": "% of electricity output",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "eae81922cd0b8d0dbaae213a",
+    "version_id": "renewable-electricity-a0c080123303e194",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2002,
+      "training_end": 2021
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "03a60ae8f0b943719238397c",
+    "metric_id": "renewable-electricity",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "conservative",
+    "value": 27.8380722078159,
+    "unit": "% of electricity output",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "eae81922cd0b8d0dbaae213a",
+    "version_id": "renewable-electricity-a0c080123303e194",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2002,
+      "training_end": 2021
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "3d8722237a466756046ba737",
+    "metric_id": "renewable-electricity",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "baseline",
+    "value": 27.8380722078159,
+    "unit": "% of electricity output",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "eae81922cd0b8d0dbaae213a",
+    "version_id": "renewable-electricity-a0c080123303e194",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2002,
+      "training_end": 2021
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "ec876691a267922b0d834c5b",
+    "metric_id": "renewable-electricity",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "accelerated",
+    "value": 27.8380722078159,
+    "unit": "% of electricity output",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "eae81922cd0b8d0dbaae213a",
+    "version_id": "renewable-electricity-a0c080123303e194",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2002,
+      "training_end": 2021
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "795a404d59d308f42cec3676",
+    "metric_id": "renewable-electricity",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "conservative",
+    "value": 27.8380722078159,
+    "unit": "% of electricity output",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "eae81922cd0b8d0dbaae213a",
+    "version_id": "renewable-electricity-a0c080123303e194",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2002,
+      "training_end": 2021
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "7b05fc2b1b7fc82e3ee5e017",
+    "metric_id": "renewable-electricity",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "baseline",
+    "value": 27.8380722078159,
+    "unit": "% of electricity output",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "eae81922cd0b8d0dbaae213a",
+    "version_id": "renewable-electricity-a0c080123303e194",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2002,
+      "training_end": 2021
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "e85d36984c791bbc2c87c335",
+    "metric_id": "renewable-electricity",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "accelerated",
+    "value": 27.8380722078159,
+    "unit": "% of electricity output",
+    "range": null,
+    "confidence_level": null,
+    "model": "persistence",
+    "model_id": "eae81922cd0b8d0dbaae213a",
+    "version_id": "renewable-electricity-a0c080123303e194",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2002,
+      "training_end": 2021
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "463a11da2dc150eec1723fe0",
+    "metric_id": "broadband",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "conservative",
+    "value": 22.52639097744361,
+    "unit": "subscriptions per 100 people",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "49f19f31207657e057fae053",
+    "version_id": "broadband-8d8e7eab6a04df55",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "4f6a7afddd98934910c7241c",
+    "metric_id": "broadband",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "baseline",
+    "value": 24.143984962406016,
+    "unit": "subscriptions per 100 people",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "49f19f31207657e057fae053",
+    "version_id": "broadband-8d8e7eab6a04df55",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "d74b557ab30fbba4d792e93a",
+    "metric_id": "broadband",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "accelerated",
+    "value": 25.76157894736842,
+    "unit": "subscriptions per 100 people",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "49f19f31207657e057fae053",
+    "version_id": "broadband-8d8e7eab6a04df55",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "568bbb866cec49925053a134",
+    "metric_id": "broadband",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "conservative",
+    "value": 25.02135338345865,
+    "unit": "subscriptions per 100 people",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "49f19f31207657e057fae053",
+    "version_id": "broadband-8d8e7eab6a04df55",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "47fbc1361161a37f8669cd56",
+    "metric_id": "broadband",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "baseline",
+    "value": 28.302255639097748,
+    "unit": "subscriptions per 100 people",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "49f19f31207657e057fae053",
+    "version_id": "broadband-8d8e7eab6a04df55",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "bcaf753fa7d154ef78b2f5b2",
+    "metric_id": "broadband",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "accelerated",
+    "value": 31.583157894736846,
+    "unit": "subscriptions per 100 people",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "49f19f31207657e057fae053",
+    "version_id": "broadband-8d8e7eab6a04df55",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "47acbf5958251aad2463f613",
+    "metric_id": "broadband",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "conservative",
+    "value": 32.50624060150376,
+    "unit": "subscriptions per 100 people",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "49f19f31207657e057fae053",
+    "version_id": "broadband-8d8e7eab6a04df55",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "0978be00870a1d2edc885b4f",
+    "metric_id": "broadband",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "baseline",
+    "value": 40.777067669172936,
+    "unit": "subscriptions per 100 people",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "49f19f31207657e057fae053",
+    "version_id": "broadband-8d8e7eab6a04df55",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "790ba7368fa807fe59bff959",
+    "metric_id": "broadband",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "accelerated",
+    "value": 49.04789473684211,
+    "unit": "subscriptions per 100 people",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "49f19f31207657e057fae053",
+    "version_id": "broadband-8d8e7eab6a04df55",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "ff239090f9597bfd92a33176",
+    "metric_id": "output-per-worker",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "conservative",
+    "value": 53244.25504370789,
+    "unit": "constant 2021 PPP USD per worker",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "8842f398cd7eebb52fc2cfa1",
+    "version_id": "output-per-worker-9a3e8b666751843c",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "1cf7428a82ef2b6af5dca9de",
+    "metric_id": "output-per-worker",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "baseline",
+    "value": 54794.59012830588,
+    "unit": "constant 2021 PPP USD per worker",
+    "range": {
+      "lower": 53807.699013719204,
+      "upper": 55781.48124289255,
+      "level": 0.95,
+      "type": "Conditional pointwise prediction interval (not simultaneous)",
+      "assumptions": "Linear mean, independent approximately normal constant-variance residuals; physical bounds truncate intervals and alter nominal coverage. No model-selection or structural-break uncertainty included."
+    },
+    "confidence_level": 0.95,
+    "model": "linear",
+    "model_id": "8842f398cd7eebb52fc2cfa1",
+    "version_id": "output-per-worker-9a3e8b666751843c",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "c09b70414e0828dde043433a",
+    "metric_id": "output-per-worker",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2030-12-31",
+    "scenario": "accelerated",
+    "value": 56344.925212903865,
+    "unit": "constant 2021 PPP USD per worker",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "8842f398cd7eebb52fc2cfa1",
+    "version_id": "output-per-worker-9a3e8b666751843c",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "c38aedb18812a6842221469d",
+    "metric_id": "output-per-worker",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "conservative",
+    "value": 55726.2122042737,
+    "unit": "constant 2021 PPP USD per worker",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "8842f398cd7eebb52fc2cfa1",
+    "version_id": "output-per-worker-9a3e8b666751843c",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "9b0fb5e335de8e796b9a46aa",
+    "metric_id": "output-per-worker",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "baseline",
+    "value": 58931.18539591557,
+    "unit": "constant 2021 PPP USD per worker",
+    "range": {
+      "lower": 57855.91708305562,
+      "upper": 60006.45370877552,
+      "level": 0.95,
+      "type": "Conditional pointwise prediction interval (not simultaneous)",
+      "assumptions": "Linear mean, independent approximately normal constant-variance residuals; physical bounds truncate intervals and alter nominal coverage. No model-selection or structural-break uncertainty included."
+    },
+    "confidence_level": 0.95,
+    "model": "linear",
+    "model_id": "8842f398cd7eebb52fc2cfa1",
+    "version_id": "output-per-worker-9a3e8b666751843c",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "d696157d40d869006878e763",
+    "metric_id": "output-per-worker",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2035-12-31",
+    "scenario": "accelerated",
+    "value": 62136.15858755744,
+    "unit": "constant 2021 PPP USD per worker",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "8842f398cd7eebb52fc2cfa1",
+    "version_id": "output-per-worker-9a3e8b666751843c",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "5948b41981ddea23dd6f01c0",
+    "metric_id": "output-per-worker",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "conservative",
+    "value": 63172.083685971156,
+    "unit": "constant 2021 PPP USD per worker",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "8842f398cd7eebb52fc2cfa1",
+    "version_id": "output-per-worker-9a3e8b666751843c",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "70965da7b4d4aad4b5c71b76",
+    "metric_id": "output-per-worker",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "baseline",
+    "value": 71340.97119874466,
+    "unit": "constant 2021 PPP USD per worker",
+    "range": {
+      "lower": 69918.10105174627,
+      "upper": 72763.84134574306,
+      "level": 0.95,
+      "type": "Conditional pointwise prediction interval (not simultaneous)",
+      "assumptions": "Linear mean, independent approximately normal constant-variance residuals; physical bounds truncate intervals and alter nominal coverage. No model-selection or structural-break uncertainty included."
+    },
+    "confidence_level": 0.95,
+    "model": "linear",
+    "model_id": "8842f398cd7eebb52fc2cfa1",
+    "version_id": "output-per-worker-9a3e8b666751843c",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  },
+  {
+    "id": "bac84b9fb625ffb5e5dcecea",
+    "metric_id": "output-per-worker",
+    "created_at": "2026-12-28T21:04:12+00:00",
+    "target_date": "2050-12-31",
+    "scenario": "accelerated",
+    "value": 79509.85871151817,
+    "unit": "constant 2021 PPP USD per worker",
+    "range": null,
+    "confidence_level": null,
+    "model": "linear",
+    "model_id": "8842f398cd7eebb52fc2cfa1",
+    "version_id": "output-per-worker-9a3e8b666751843c",
+    "revises": null,
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ],
+    "evidence": {
+      "source": "worldbank",
+      "training_start": 2006,
+      "training_end": 2025
+    },
+    "status": "pending",
+    "evaluations": []
+  }
+]

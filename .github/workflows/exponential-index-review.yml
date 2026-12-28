@@ -1,0 +1,66 @@
+name: Approve a reviewed Exponential Index report
+on:
+  workflow_dispatch:
+    inputs:
+      draft_run_id:
+        description: 'Research workflow run ID containing the reviewed draft artifact'
+        required: true
+      period:
+        description: 'Reviewed report month, YYYY-MM'
+        required: true
+      expected_hash:
+        description: 'Exact SHA-256 content_hash of the reviewed draft'
+        required: true
+      review_note:
+        description: 'Evidence checks, limitations and editorial changes reviewed'
+        required: true
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: exponential-index-data
+  cancel-in-progress: false
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: research-review-and-backup-${{ inputs.draft_run_id }}
+          run-id: ${{ inputs.draft_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/research-review
+      - name: Approve exact reviewed content
+        env:
+          REVIEW_PERIOD: ${{ inputs.period }}
+          REVIEW_HASH: ${{ inputs.expected_hash }}
+          REVIEW_NOTE: ${{ inputs.review_note }}
+          REVIEW_ACTOR: ${{ github.actor }}
+          REVIEW_ROOT: ${{ runner.temp }}/research-review
+        run: |
+          python - <<'PY'
+          import os,re,sys
+          from pathlib import Path
+          sys.path.insert(0,'exponential-index')
+          from reports import approve
+          period=os.environ['REVIEW_PERIOD']
+          if not re.fullmatch(r'\d{4}-\d{2}',period):raise ValueError('Invalid period')
+          paths=list(Path(os.environ['REVIEW_ROOT']).rglob('monthly-'+period+'.json'))
+          if len(paths)!=1:raise ValueError('Expected exactly one reviewed monthly draft')
+          print(approve(paths[0],os.environ['REVIEW_ACTOR'],os.environ['REVIEW_NOTE'],os.environ['REVIEW_HASH'])['url'])
+          PY
+      - name: Refresh read model
+        run: python exponential-index/pipeline.py --mode daily --skip-publications
+      - name: Publish immutable approved report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exponential-index/data exponential-index/reports
+          git commit -m "Publish editorially approved research report"
+          git pull --rebase origin main
+          git push

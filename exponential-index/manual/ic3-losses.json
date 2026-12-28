@@ -1,0 +1,13 @@
+{
+  "metric_id": "ic3-losses",
+  "unit": "billion USD (nominal, rounded)",
+  "methodology": "Rounded annual losses reported by complainants to FBI IC3. This is a complaint-based measure, not the total economic cost of cybercrime. Changes in reporting and nominal prices affect comparisons.",
+  "license": "US federal government report; retain FBI IC3 attribution; no endorsement implied.",
+  "publication_date": "2025-04-23",
+  "verification_status": "manually_verified",
+  "review_note": "2024 report page 4 and 2023 report introduction; rounded headline amounts transcribed from official reports. Newer reports require a separate reviewed import.",
+  "observations": [
+    {"year": 2023, "value": 12.5, "source_url": "https://www.ic3.gov/AnnualReport/Reports/2023_IC3Report.pdf", "publication_date": "2024-03-06"},
+    {"year": 2024, "value": 16.6, "source_url": "https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf", "publication_date": "2025-04-23"}
+  ]
+}

@@ -1,0 +1,706 @@
+{
+  "schema_version": 1,
+  "categories": [
+    {
+      "id": "ai-capabilities",
+      "name": "AI capabilities"
+    },
+    {
+      "id": "ai-compute",
+      "name": "AI computing power"
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematical breakthroughs"
+    },
+    {
+      "id": "agents",
+      "name": "Autonomous AI agents"
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity and cybercrime"
+    },
+    {
+      "id": "science",
+      "name": "Scientific discoveries"
+    },
+    {
+      "id": "robotics",
+      "name": "Robotics and automation"
+    },
+    {
+      "id": "quantum",
+      "name": "Quantum computing"
+    },
+    {
+      "id": "biotech",
+      "name": "Biotechnology and genetics"
+    },
+    {
+      "id": "medicine",
+      "name": "Medical research and drug discovery"
+    },
+    {
+      "id": "semiconductors",
+      "name": "Semiconductor development"
+    },
+    {
+      "id": "energy",
+      "name": "Energy generation and storage"
+    },
+    {
+      "id": "data-centers",
+      "name": "Data center infrastructure"
+    },
+    {
+      "id": "space",
+      "name": "Space technology"
+    },
+    {
+      "id": "software",
+      "name": "Software engineering productivity"
+    },
+    {
+      "id": "productivity",
+      "name": "Economic productivity"
+    },
+    {
+      "id": "workforce",
+      "name": "Employment and workforce transformation"
+    },
+    {
+      "id": "misinformation",
+      "name": "AI-generated misinformation"
+    },
+    {
+      "id": "governance",
+      "name": "AI safety and governance"
+    },
+    {
+      "id": "interfaces",
+      "name": "Human-machine interfaces"
+    },
+    {
+      "id": "connectivity",
+      "name": "Digital connectivity"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "training-compute",
+      "name": "Maximum reported training compute in notable AI models",
+      "category": "ai-compute",
+      "source": "epoch",
+      "adapter": "epoch",
+      "field": "Training compute (FLOP)",
+      "unit": "FLOP",
+      "group": "Computation",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Annual maximum positive reported training compute among Epoch AI notable-model records with a publication date. Estimates and selection effects apply; not a direct capability measure. Missing years are not filled."
+    },
+    {
+      "id": "model-parameters",
+      "name": "Maximum reported parameter count in notable AI models",
+      "category": "ai-compute",
+      "source": "epoch",
+      "adapter": "epoch",
+      "field": "Parameters",
+      "unit": "parameters",
+      "group": "Computation",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Annual maximum positive reported total parameters in the same non-exhaustive notable-model dataset. Architecture changes limit comparability; parameter count is not intelligence."
+    },
+    {
+      "id": "renewable-electricity",
+      "name": "World renewable electricity share",
+      "category": "energy",
+      "source": "worldbank",
+      "adapter": "worldbank",
+      "indicator": "EG.ELC.RNEW.ZS",
+      "unit": "% of electricity output",
+      "group": "Energy",
+      "bounds": [
+        0,
+        100
+      ],
+      "methodology": "World Bank WDI world aggregate, renewable electricity output share. Annual source series can lag several years. Not total energy consumption or grid capacity."
+    },
+    {
+      "id": "broadband",
+      "name": "World fixed broadband subscriptions",
+      "category": "connectivity",
+      "source": "worldbank",
+      "adapter": "worldbank",
+      "indicator": "IT.NET.BBND.P2",
+      "unit": "subscriptions per 100 people",
+      "group": "Infrastructure",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "World Bank WDI world aggregate. Subscriptions per population, not persons connected or data-center capacity. Values need not be capped at 100."
+    },
+    {
+      "id": "output-per-worker",
+      "name": "World output per employed person",
+      "category": "productivity",
+      "source": "worldbank",
+      "adapter": "worldbank",
+      "indicator": "SL.GDP.PCAP.EM.KD",
+      "unit": "constant 2021 PPP USD per worker",
+      "group": "Economic transformation",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "World Bank staff-estimate world aggregate. A broad labor-productivity context indicator; changes cannot be attributed to AI from this series alone."
+    },
+    {
+      "id": "research-spending",
+      "name": "World research and development expenditure",
+      "category": "science",
+      "source": "worldbank",
+      "adapter": "worldbank",
+      "indicator": "GB.XPD.RSDV.GD.ZS",
+      "unit": "% of GDP",
+      "group": null,
+      "bounds": [
+        0,
+        100
+      ],
+      "methodology": "World Bank WDI world aggregate, research and development expenditure share. Research input, not a count or quality measure of discoveries; excluded from the progress composite."
+    },
+    {
+      "id": "ic3-losses",
+      "name": "Losses reported to FBI IC3",
+      "category": "cybersecurity",
+      "source": "ic3",
+      "adapter": "manual",
+      "file": "manual/ic3-losses.json",
+      "unit": "billion USD (nominal, rounded)",
+      "group": "Societal risk",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Rounded reported annual complaint losses, not total cybercrime prevalence. Underreporting, changed coverage, and nominal inflation limit comparisons. Never included as positive progress."
+    }
+  ],
+  "sources": [
+    {
+      "id": "epoch",
+      "name": "Epoch AI - notable AI models",
+      "url": "https://epoch.ai/data/ai-models",
+      "method": "csv",
+      "endpoint": "https://epoch.ai/data/notable_ai_models.csv",
+      "docs": "https://epoch.ai/data/ai-models-documentation",
+      "license": "Creative Commons Attribution; credit Epoch AI and underlying references",
+      "terms": "https://epoch.ai/data",
+      "cadence": "Dataset maintained by provider; observations are model publication records, aggregated annually here",
+      "rate_limit": "No numeric public limit verified; client caches and makes at most one request per day",
+      "status": "tested",
+      "notes": "Training compute and parameters may be estimates. No benchmark or capability integration claimed."
+    },
+    {
+      "id": "worldbank",
+      "name": "World Bank - World Development Indicators",
+      "url": "https://data.worldbank.org/",
+      "method": "json",
+      "endpoint": "https://api.worldbank.org/v2/",
+      "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+      "license": "CC BY 4.0 by default subject to indicator metadata; retain World Bank and original-provider attribution",
+      "terms": "https://data.worldbank.org/summary-terms-of-use",
+      "cadence": "Annual indicators with variable revision and release schedules",
+      "rate_limit": "No numeric limit verified; one request per second, conditional cache, daily check",
+      "status": "tested",
+      "notes": "API dataset last-update date is stored separately from the observation year and publication date."
+    },
+    {
+      "id": "ic3",
+      "name": "FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov/",
+      "method": "manual",
+      "docs": "https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf",
+      "license": "US government report; attribution retained; no endorsement",
+      "terms": "https://www.fbi.gov/privacy-policy",
+      "cadence": "Annual reports; manual reviewed updates",
+      "rate_limit": "No scheduled PDF extraction; official files reviewed manually",
+      "status": "manual_verified",
+      "notes": "Initial import has two rounded headline observations, not a complete current annual history."
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref publication metadata",
+      "url": "https://www.crossref.org/",
+      "method": "json",
+      "endpoint": "https://api.crossref.org/works",
+      "docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "license": "Metadata reuse; store bibliographic title, DOI, link and dates only; no abstracts or full text",
+      "terms": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+      "cadence": "Daily metadata discovery; publication dates retained",
+      "rate_limit": "Observe response rate-limit headers; one request per second; conservative small batches",
+      "status": "implementation_pending_test",
+      "notes": "Discovery is not verification of a breakthrough, peer review, causal effect, or scientific consensus."
+    },
+    {
+      "id": "stanford",
+      "name": "Stanford AI Index",
+      "url": "https://hai.stanford.edu/ai-index",
+      "method": "manual_review",
+      "docs": "https://hai.stanford.edu/ai-index",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "metr",
+      "name": "METR",
+      "url": "https://metr.org/",
+      "method": "manual_review",
+      "docs": "https://metr.org/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/docs/hub/api",
+      "method": "manual_review",
+      "docs": "https://huggingface.co/docs/hub/api",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv",
+      "url": "https://info.arxiv.org/help/api/index.html",
+      "method": "manual_review",
+      "docs": "https://info.arxiv.org/help/api/index.html",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "artificial-analysis",
+      "name": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/",
+      "method": "manual_review",
+      "docs": "https://artificialanalysis.ai/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "cisa",
+      "name": "CISA",
+      "url": "https://www.cisa.gov/",
+      "method": "manual_review",
+      "docs": "https://www.cisa.gov/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "nist",
+      "name": "NIST",
+      "url": "https://www.nist.gov/",
+      "method": "manual_review",
+      "docs": "https://www.nist.gov/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "verizon",
+      "name": "Verizon DBIR",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "method": "manual_review",
+      "docs": "https://www.verizon.com/business/resources/reports/dbir/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "enisa",
+      "name": "ENISA",
+      "url": "https://www.enisa.europa.eu/",
+      "method": "manual_review",
+      "docs": "https://www.enisa.europa.eu/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "pubmed",
+      "name": "PubMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+      "method": "manual_review",
+      "docs": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex",
+      "url": "https://docs.openalex.org/",
+      "method": "manual_review",
+      "docs": "https://docs.openalex.org/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "clinicaltrials",
+      "name": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/data-api/api",
+      "method": "manual_review",
+      "docs": "https://clinicaltrials.gov/data-api/api",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "nih",
+      "name": "NIH",
+      "url": "https://www.nih.gov/",
+      "method": "manual_review",
+      "docs": "https://www.nih.gov/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "fda",
+      "name": "FDA",
+      "url": "https://open.fda.gov/apis/",
+      "method": "manual_review",
+      "docs": "https://open.fda.gov/apis/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "who",
+      "name": "WHO",
+      "url": "https://www.who.int/data",
+      "method": "manual_review",
+      "docs": "https://www.who.int/data",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "nature",
+      "name": "Nature",
+      "url": "https://www.nature.com/",
+      "method": "manual_review",
+      "docs": "https://www.nature.com/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "science-journal",
+      "name": "Science",
+      "url": "https://www.science.org/",
+      "method": "manual_review",
+      "docs": "https://www.science.org/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "url": "https://api.nasa.gov/",
+      "method": "manual_review",
+      "docs": "https://api.nasa.gov/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "cern",
+      "name": "CERN",
+      "url": "https://opendata.cern.ch/",
+      "method": "manual_review",
+      "docs": "https://opendata.cern.ch/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "iea",
+      "name": "International Energy Agency",
+      "url": "https://www.iea.org/",
+      "method": "manual_review",
+      "docs": "https://www.iea.org/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "eia",
+      "name": "US Energy Information Administration",
+      "url": "https://www.eia.gov/opendata/",
+      "method": "manual_review",
+      "docs": "https://www.eia.gov/opendata/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "doe",
+      "name": "US Department of Energy",
+      "url": "https://www.energy.gov/",
+      "method": "manual_review",
+      "docs": "https://www.energy.gov/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "irena",
+      "name": "IRENA",
+      "url": "https://www.irena.org/Data",
+      "method": "manual_review",
+      "docs": "https://www.irena.org/Data",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "bls",
+      "name": "Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/developers/",
+      "method": "manual_review",
+      "docs": "https://www.bls.gov/developers/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "fred",
+      "name": "FRED",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/",
+      "method": "manual_review",
+      "docs": "https://fred.stlouisfed.org/docs/api/fred/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "imf",
+      "name": "International Monetary Fund",
+      "url": "https://www.imf.org/en/Data",
+      "method": "manual_review",
+      "docs": "https://www.imf.org/en/Data",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "oecd",
+      "name": "OECD",
+      "url": "https://www.oecd.org/en/data.html",
+      "method": "manual_review",
+      "docs": "https://www.oecd.org/en/data.html",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "ilo",
+      "name": "International Labour Organization",
+      "url": "https://ilostat.ilo.org/",
+      "method": "manual_review",
+      "docs": "https://ilostat.ilo.org/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "census",
+      "name": "US Census Bureau",
+      "url": "https://www.census.gov/data/developers.html",
+      "method": "manual_review",
+      "docs": "https://www.census.gov/data/developers.html",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "ifr",
+      "name": "International Federation of Robotics",
+      "url": "https://ifr.org/",
+      "method": "manual_review",
+      "docs": "https://ifr.org/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "patents",
+      "name": "Public patent datasets",
+      "url": "https://www.uspto.gov/ip-policy/economic-research/patentsview",
+      "method": "manual_review",
+      "docs": "https://www.uspto.gov/ip-policy/economic-research/patentsview",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "ieee",
+      "name": "IEEE publications",
+      "url": "https://ieeexplore.ieee.org/",
+      "method": "manual_review",
+      "docs": "https://ieeexplore.ieee.org/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "manufacturers",
+      "name": "Official manufacturer research",
+      "url": "https://research.nvidia.com/",
+      "method": "manual_review",
+      "docs": "https://research.nvidia.com/",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    },
+    {
+      "id": "labs",
+      "name": "Official AI laboratory research",
+      "url": "https://www.anthropic.com/research",
+      "method": "manual_review",
+      "docs": "https://www.anthropic.com/research",
+      "license": "Not yet reviewed - no automated retrieval or republication enabled",
+      "terms": null,
+      "cadence": "Not integrated",
+      "rate_limit": "Not tested; no requests scheduled",
+      "status": "onboarding",
+      "notes": "Verify supported access method, licensing, authentication and limits before activating an adapter. No paywall or access-control bypass."
+    }
+  ],
+  "groups": [
+    "Intelligence",
+    "Computation",
+    "Scientific discovery",
+    "Automation",
+    "Energy",
+    "Infrastructure",
+    "Economic transformation",
+    "Societal risk"
+  ],
+  "composite_base_year": 2015
+}
