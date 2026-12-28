@@ -73,13 +73,17 @@ def unit_page(unit, program=False):
     checks = "".join(f'<label class="completion-check"><input type="checkbox" data-progress="practice" data-index="{i}"> {e(text)}</label>' for i, text in enumerate(unit["practice"]["checks"]))
     questions = "".join(f'''<fieldset><legend>{i+1}. {e(question['prompt'])}</legend>{''.join(f'<label><input type="radio" name="q{i}" value="{j}" required> {e(option)}</label>' for j, option in enumerate(question['options']))}</fieldset>''' for i, question in enumerate(unit["questions"]))
     reference = "" if program else f'<p class="source-note">Further reference: <a href="{e(unit["reference"]["url"])}">{e(unit["reference"]["title"])}</a>. Lessons and assessment are original 0DayNova material; reference providers do not issue or endorse this certificate.</p>'
+    related = ""
+    if unit.get("related"):
+        items = "".join(f'<li><a href="{e(item["url"])}">{e(item["title"])}</a><p>{e(item["description"])}</p></li>' for item in unit["related"])
+        related = f'<section class="academy-panel" aria-labelledby="related-title"><p class="eyebrow">CONNECT THE LESSON TO A CASE</p><h2 id="related-title">Related study guides</h2><ul>{items}</ul><p class="source-note">These readings provide context beyond the foundation. They do not add completion requirements or award another certificate.</p></section>'
     body = f'''{breadcrumbs}<header class="academy-hero"><p class="eyebrow">{label}</p><h1>{e(unit['title'])}<span class="brand-period">.</span></h1><p class="academy-intro">{e(unit['summary'])}</p><div class="academy-tags"><span>{unit['minutes']} MINUTES EST.</span><span>{len(unit['lessons'])} {'CASE SECTIONS' if program else 'LESSONS'}</span><span>{len(unit['questions'])} QUESTIONS</span><span>80% PASS MARK</span></div></header>
     {storage_notice()}{prereq}
     <div class="academy-layout"><aside class="academy-outline"><h2>Your progress</h2><label for="course-progress">Reviewed lessons</label><progress id="course-progress" max="{len(unit['lessons'])}" value="0"></progress><p id="course-status" role="status">Progress loads in this browser.</p><ol>{outline}<li><a href="#practice">Practical exercise</a></li><li><a href="#assessment">Assessment</a></li></ol><button type="button" class="text-button" id="reset-course">Reset this {'capstone' if program else 'course'}</button></aside>
     <article class="academy-content">{lessons}
       <section id="practice" class="academy-lesson"><p class="eyebrow">PRACTICE / YOUR OWN WORK</p><h2>{e(unit['practice']['title'])}</h2>{unit['practice']['html']}<p class="source-note">Practice is self-attested. Keep your notes as a learning artifact; they are not uploaded or marked by an instructor.</p>{checks}</section>
       <section id="assessment" class="academy-lesson"><p class="eyebrow">ASSESSMENT / UNPROCTORED</p><h2>Check your decisions</h2><p>Answer every question. Pass with at least {minimum} of {len(unit['questions'])} correct (80% minimum). Review feedback and retry freely. Your best result is retained.</p><p>To earn the completion certificate, review every lesson, complete and attest to the practical exercise, and pass this assessment.</p><form class="course-quiz">{questions}<button class="button button-dark" type="submit">Submit assessment</button><div id="quiz-result" class="quiz-result" role="status" tabindex="-1"></div></form></section>
-      {certificate_panel()}{reference}
+      {certificate_panel()}{reference}{related}
     </article></div>'''
     return shell(unit["title"], unit["summary"], body, identity)
 
