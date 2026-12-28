@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="Study notes on DLL side-loading, Windows search-order nuances, AppData context, and evidence-led detection with interview talking points.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="0DayNova">
+    <meta property="og:title" content="DLL Side-Loading: Trust the Evidence, Not Just the Executable">
+    <meta property="og:description" content="What DLLs do, how to interpret unexpected library loads, and why signed applications and familiar paths need context.">
+    <link rel="canonical" href="https://0daynova.cypherionx.workers.dev/dll-sideloading.html">
+    <meta property="og:url" content="https://0daynova.cypherionx.workers.dev/dll-sideloading.html">
+    <meta name="twitter:card" content="summary">
+    <title>DLL Side-Loading: Windows Module Trust | 0DayNova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fieldnote.css">
+    <link rel="stylesheet" href="writeups.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="0DayNova home">
+        <span class="brand-mark" aria-hidden="true">0N</span>
+        <span>0DayNova<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#notes">Field notes</a>
+        <a href="news.html">News</a>
+        <a href="resources.html">Resources</a>
+        <a href="courses.html">Courses</a>
+        <a href="index.html#toolkit">Toolkit</a>
+        <a href="index.html#about">About</a>
+        <a class="nav-cta" href="https://tryhackme.com/" target="_blank" rel="noreferrer">Find me on TryHackMe <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main" class="page-wrap fieldnote">
+      <a class="text-link" href="index.html#notes">&larr; All field notes</a>
+      <header class="fieldnote-header">
+        <p class="eyebrow">FIELD NOTE / 010 &middot; WINDOWS SECURITY &middot; LEARNING LOG</p>
+        <h1>Trusted executable.<br>Unexpected <span class="serif-italic">library.</span></h1>
+        <p class="fieldnote-intro">What I learned about DLL side-loading during a side quest: library loading, AppData context, and the evidence a defender needs before drawing a conclusion.</p>
+        <div class="fieldnote-meta mono"><span>PUBLISHED <time datetime="2026-12-27">DEC 27, 2026</time></span><span>DEFENSIVE SECURITY</span><span>CONCEPT &amp; INTERVIEW NOTES</span></div>
+      </header>
+      <aside class="takeaway" aria-labelledby="takeaway-title"><p class="eyebrow" id="takeaway-title">THE KEY TAKEAWAY</p><p>A signed executable does not prove that every loaded DLL is safe. Establish the actual module load, its expected provenance, and the process context before deciding what happened.</p></aside>
+      <div class="fieldnote-layout">
+        <aside class="study-scope">
+          <h2>Learning focus</h2><ul><li>DLL fundamentals</li><li>Search-order nuances</li><li>User-writable paths</li><li>Image-load evidence</li><li>Interview explanation</li></ul>
+          <a class="card-link" href="writeups/learning/dll-sideloading.md">Read Markdown source &nearr;</a>
+          <p class="source-note">A concept-focused study entry. No verified malicious DLL, lab completion, or exploitation result is claimed.</p>
+          <a class="card-link" href="course-log-analysis.html">Practice log analysis &nearr;</a>
+        </aside>
+        <article class="fieldnote-body" aria-label="DLL side-loading learning note">
+<section aria-labelledby="section-1"><h2 id="section-1">What I learned</h2>
+<p>I studied what Windows DLLs do, how legitimate programs can load an unexpected library, and why user-writable locations matter during investigation. The main lesson is that a trusted executable and a familiar directory name do not establish that every loaded module is safe.</p>
+<p>These are concept notes, not a completed malware investigation. The supplied material contains no named lab artifact, image-load event, file hash, or verified compromise. The examples below describe how I would assess evidence rather than report activity I observed.</p>
+</section>
+<section aria-labelledby="section-2"><h2 id="section-2">What a DLL is</h2>
+<p>A Dynamic Link Library contains code or data that an application can load and use. Libraries support reusable functionality and modular applications. A DLL normally needs a process to load it; it is not equivalent to a standalone executable launched by double-clicking it.</p>
+<p>When a DLL runs inside a process, its security context matters. A signed application can load unwanted code, but that code does not become separately signed or automatically receive administrator privileges. Assess the hosting process&#x27;s actual user, token, and integrity level.</p>
+</section>
+<section aria-labelledby="section-3"><h2 id="section-3">What side-loading means</h2>
+<p>DLL side-loading involves a legitimate application loading an unintended library, allowing activity to occur inside that application&#x27;s process. It overlaps with the broader family of DLL execution-flow hijacking techniques; terminology in reports is not always consistent.</p>
+<p>MITRE currently groups this behavior under <strong>T1574.001: Hijack Execution Flow — DLL</strong>. The former <strong>T1574.002: DLL Side-Loading</strong> entry was revoked and incorporated into that broader technique. Use the current mapping while recognizing the older identifier in historical reports. See <a href="https://attack.mitre.org/techniques/T1574/001/">MITRE&#x27;s technique page</a> and <a href="https://attack.mitre.org/resources/updates/updates-april-2025/">April 2025 updates</a>.</p>
+<p>Side-loading alone does not establish persistence. Continued execution after a restart would need evidence of a separate launch mechanism. It also does not imply process injection or privilege escalation without evidence supporting those conclusions.</p>
+</section>
+<section aria-labelledby="section-4"><h2 id="section-4">Correcting the search-order shortcut</h2>
+<p>“Windows always checks the application folder first” is too broad. Resolution depends on application packaging, loader options, manifests, and other system factors. Under common conditions, the application directory precedes system directories, but earlier resolution steps can apply.</p>
+<p>The executable&#x27;s directory and the process&#x27;s current working directory are also different concepts. Avoid treating them as interchangeable in a finding. <a href="https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order">Microsoft&#x27;s loader reference</a> describes the relevant variations.</p>
+<p>Finding a DLL beside an executable is therefore a clue, not proof that the application requested or loaded it. The important artifact is the actual module-load relationship.</p>
+</section>
+<section aria-labelledby="section-5"><h2 id="section-5">Why AppData Local deserves context</h2>
+<p><code>%LOCALAPPDATA%</code> normally resolves to the current user&#x27;s local application-data directory. Users can typically write within their own profile, subject to the actual access-control settings. This does not grant them write access to every user&#x27;s profile or every protected subdirectory.</p>
+<p>Legitimate per-user applications use this location, so its presence alone should not trigger a malicious verdict. Compare the installation&#x27;s provenance, expected paths, file ownership, publisher information, recent changes, and actual process behavior. A lookalike vendor directory or an unsigned DLL can justify investigation without proving compromise.</p>
+</section>
+<section aria-labelledby="section-6"><h2 id="section-6">A defender&#x27;s evidence checklist</h2>
+<div class="evidence-table-wrap" role="region" aria-labelledby="section-6" tabindex="0"><table class="evidence-table"><caption>A defender&#x27;s evidence checklist</caption><thead><tr><th scope="col">Question</th><th scope="col">Evidence to seek</th><th scope="col">Conclusion to avoid</th></tr></thead><tbody><tr><th scope="row">Which process loaded the module?</th><td>Image-load telemetry, process identity, time, and host</td><td>Assuming that adjacent files interacted</td></tr><tr><th scope="row">Was this the expected library?</th><td>Module path, hash, package provenance, and known-good baseline</td><td>Treating an executable&#x27;s signature as approval of every dependency</td></tr><tr><th scope="row">Could an untrusted account alter it?</th><td>File and directory permissions and ownership</td><td>Assuming every AppData path has identical access controls</td></tr><tr><th scope="row">What privileges were involved?</th><td>Process account, token context, and integrity level</td><td>Assuming that signed means elevated</td></tr><tr><th scope="row">Is there harmful follow-on behavior?</th><td>Correlated process, file, and network observations</td><td>Calling an unfamiliar module malicious solely because of its path</td></tr></tbody></table></div>
+<p>Sysmon Event ID 7 records image loads when configured; it is disabled by default and can generate substantial volume. Correlate available module-load evidence with process creation and other relevant activity. A missing event is not proof that no library loaded. <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon">Microsoft&#x27;s Sysmon documentation</a> explains the event and configuration considerations.</p>
+</section>
+<section aria-labelledby="section-7"><h2 id="section-7">Defensive controls</h2>
+<p>For application owners, use supported secure-loading mechanisms, trusted dependency locations, and appropriate directory permissions. A full path can help constrain one load, but dependency resolution still needs review. Test loading-policy changes for compatibility. <a href="https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-security">Microsoft&#x27;s DLL security guidance</a> provides implementation context.</p>
+<p>For defenders, baseline expected module behavior, review writable application directories, and evaluate application-control policies that cover relevant executable and library activity. Retain behavior-based monitoring; allowlisting a signed executable alone is not a complete module-trust decision.</p>
+</section>
+<section aria-labelledby="section-8"><h2 id="section-8">How I would explain it in an interview</h2>
+<p>“A DLL is a library that a process loads. Side-loading is a way an otherwise legitimate application can load an unintended DLL. I would establish the process-to-module relationship, compare the module against the expected installation, check write permissions and process privileges, and correlate subsequent behavior. I would not call every AppData DLL malicious or assume the application became elevated.”</p>
+</section>
+<section aria-labelledby="section-9"><h2 id="section-9">What I would capture in the lab next</h2>
+<p>Retain a redacted process and image-load record, the resolved module path, relevant permissions, publisher verification, and a timestamped comparison with expected application behavior. Use those artifacts to distinguish a theoretical loading risk from a confirmed unexpected load and from proven malicious activity.</p>
+</section>
+<section aria-labelledby="section-10"><h2 id="section-10">Attribution</h2>
+<p>Original learning summary based on the supplied side-quest study notes, corrected against the linked Microsoft and MITRE references. No lab completion, malicious file identification, or successful exploitation is claimed.</p>
+</section>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="page-wrap footer-inner">
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">0N</span><span>0DayNova<span class="brand-period">.</span></span></a>
+        <p class="mono">LEARN ETHICALLY. SHARE GENEROUSLY.</p>
+        <a class="back-top mono" href="#main">BACK TO TOP ↑</a>
+        <span class="footer-copy mono">© <span id="year">2025</span> 0DAYNOVA</span>
+      </div>
+    </footer>
+  </body>
+</html>
