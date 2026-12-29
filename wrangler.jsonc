@@ -12,5 +12,12 @@
     "run_worker_first": [
       "/exponential-index/api/*"
     ]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "0daynova-research",
+      "database_id": "e5362573-01b4-473c-a52d-ad712ffe4b89"
+    }
+  ]
 }
