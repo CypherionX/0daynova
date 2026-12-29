@@ -1,5 +1,14 @@
 # Operating the Exponential Index
 
+## Runtime prerequisite: static-only deployments
+
+Cloudflare cannot attach D1 bindings or runtime variables to a Worker version that only contains static assets. The repository now includes a root `wrangler.jsonc` with `main: exponential-index/server/worker.mjs`, the existing asset directory and selective API routing. Root `package.json` / `package-lock.json` install the server dependencies during Workers Builds. Use the repository root as the build root and `npx wrangler deploy` (or `npm run deploy`) as the deploy command. No frontend compilation is needed. Do not deploy with a separate config that omits `main`.
+
+Deploy this runtime before attempting to add a binding in the dashboard. Confirm `/exponential-index/api/status` returns JSON with `configured: false`, public pages remain available, and the admin session endpoint returns 503 until configuration is complete. Then create the research D1 database and register its actual ID in the root configuration as binding `DB`. Do not add a placeholder binding: the initial runtime deliberately has no D1 declaration and creates no database automatically.
+
+The root configuration is the production deployment source of truth. Its `keep_vars: true` preserves runtime variables entered in the dashboard, but does not preserve undeclared resource bindings. After creating D1, add its actual binding to the root configuration before subsequent deployments. Set the administrator email and Access settings through runtime variables or the ignored local configuration; do not put credentials in Git. Use `server/wrangler.example.jsonc` only as a reference for the required D1/Access fields, not as a second competing production config. Local administrator settings were prepared separately and are not active on Cloudflare yet.
+
+
 ## What runs now
 
 The public observatory is `exponential-index.html`. It uses a small static JSON snapshot and standard browser SVG; no paid chart library, external AI model, tracking script, API key or public database credential is required. Existing courses and fieldnotes keep their current architecture.

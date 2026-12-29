@@ -12,3 +12,8 @@ exponential-index/review-drafts/**
 drafts/**
 tests/**
 .github/**
+
+/wrangler.jsonc
+/package.json
+/package-lock.json
+/.wrangler/**
