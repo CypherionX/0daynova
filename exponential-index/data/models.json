@@ -360,5 +360,137 @@
       "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
       "No projection beyond twice the observed training span; declared physical bounds always applied."
     ]
+  },
+  "bcd428fbf4520468bb4abb5d": {
+    "id": "bcd428fbf4520468bb4abb5d",
+    "metric_id": "training-compute",
+    "version_id": "training-compute-5724af1c541cef9a",
+    "created_at": "2026-12-29T18:18:10+00:00",
+    "name": "persistence",
+    "sample_size": 20,
+    "validation": [
+      {
+        "name": "persistence",
+        "mae": 1.204989070065e+26,
+        "holdouts": 8,
+        "validation_horizon_years": 1,
+        "errors": [
+          9.899005001e+22,
+          2.0626599999e+23,
+          1.733e+24,
+          6.945000000000002e+23,
+          4.7258500001e+25,
+          1.2000000001e+25,
+          2.62001e+26,
+          6.39999e+26
+        ]
+      },
+      {
+        "name": "linear",
+        "mae": 1.5235704783387806e+26,
+        "holdouts": 8,
+        "validation_horizon_years": 1,
+        "errors": [
+          1.0285180957950981e+23,
+          2.7693652248297312e+23,
+          1.9268865063297379e+24,
+          2.0957123371270517e+24,
+          4.877027432367229e+25,
+          2.518867677949271e+25,
+          2.80529674283231e+26,
+          8.599653701091092e+26
+        ]
+      },
+      {
+        "name": "exponential",
+        "mae": 5.5116593800345e+26,
+        "holdouts": 8,
+        "validation_horizon_years": 1,
+        "errors": [
+          6.372801458633409e+22,
+          5.7084866762367e+23,
+          1.8118660057495105e+24,
+          1.5807674706461332e+25,
+          1.443863733589183e+25,
+          2.8807094433073584e+26,
+          7.809116533402609e+26,
+          3.3076521516262905e+27
+        ]
+      }
+    ],
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ]
+  },
+  "fda26bddd33cdcb67e284eaf": {
+    "id": "fda26bddd33cdcb67e284eaf",
+    "metric_id": "model-parameters",
+    "version_id": "model-parameters-a83c8d041c16d459",
+    "created_at": "2026-12-29T18:18:10+00:00",
+    "name": "exponential",
+    "sample_size": 20,
+    "validation": [
+      {
+        "name": "persistence",
+        "mae": 939162500000.0,
+        "holdouts": 8,
+        "validation_horizon_years": 1,
+        "errors": [
+          94000000000.0,
+          74600000000.0,
+          1396400000000.0,
+          1030650000000.0,
+          1259650000000.0,
+          1129000000000.0,
+          2329000000000.0,
+          200000000000.0
+        ]
+      },
+      {
+        "name": "linear",
+        "mae": 863026705497.9521,
+        "holdouts": 8,
+        "validation_horizon_years": 1,
+        "errors": [
+          100000000000.0,
+          174600000000.0,
+          1528657595172.2197,
+          91165208401.75244,
+          1290607105030.8,
+          181492953491.11768,
+          2123104993769.4119,
+          1414585788118.316
+        ]
+      },
+      {
+        "name": "exponential",
+        "mae": 701819191200.881,
+        "holdouts": 8,
+        "validation_horizon_years": 1,
+        "errors": [
+          90456513176.34181,
+          148150944895.25223,
+          1505083497393.9468,
+          304810556868.29584,
+          1318643302244.212,
+          439324552465.51685,
+          1277018983951.1785,
+          531065178612.3037
+        ]
+      }
+    ],
+    "assumptions": [
+      "Model selected by mean absolute error over expanding-window holdouts in original units.",
+      "Recent window capped at 20 observations; no interpolation of missing years.",
+      "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+      "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+      "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+      "No projection beyond twice the observed training span; declared physical bounds always applied."
+    ]
   }
 }
