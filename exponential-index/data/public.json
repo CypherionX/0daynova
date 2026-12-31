@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T18:02:34+00:00",
+  "generated_at": "2026-12-31T18:13:28+00:00",
   "categories": [
     {
       "id": "ai-capabilities",
@@ -1023,7 +1023,7 @@
       ],
       "version_id": "training-compute-5724af1c541cef9a",
       "retrieved_at": "2026-12-29T18:17:57+00:00",
-      "last_verified_at": "2026-12-30T18:02:02+00:00",
+      "last_verified_at": "2026-12-31T18:12:08+00:00",
       "publication_date": null,
       "source_metadata": {
         "url": "https://epoch.ai/data/notable_ai_models.csv",
@@ -2067,7 +2067,7 @@
       ],
       "version_id": "model-parameters-a83c8d041c16d459",
       "retrieved_at": "2026-12-29T18:17:57+00:00",
-      "last_verified_at": "2026-12-30T18:02:02+00:00",
+      "last_verified_at": "2026-12-31T18:12:08+00:00",
       "publication_date": null,
       "source_metadata": {
         "url": "https://epoch.ai/data/notable_ai_models.csv",
@@ -2879,7 +2879,7 @@
       ],
       "version_id": "renewable-electricity-a0c080123303e194",
       "retrieved_at": "2026-12-28T21:03:44+00:00",
-      "last_verified_at": "2026-12-30T18:02:03+00:00",
+      "last_verified_at": "2026-12-31T18:13:02+00:00",
       "publication_date": null,
       "source_metadata": {
         "url": "https://api.worldbank.org/v2/country/WLD/indicator/EG.ELC.RNEW.ZS?format=json&per_page=1000",
@@ -3609,7 +3609,7 @@
       ],
       "version_id": "broadband-8d8e7eab6a04df55",
       "retrieved_at": "2026-12-28T21:03:47+00:00",
-      "last_verified_at": "2026-12-30T18:02:11+00:00",
+      "last_verified_at": "2026-12-31T18:13:04+00:00",
       "publication_date": null,
       "source_metadata": {
         "url": "https://api.worldbank.org/v2/country/WLD/indicator/IT.NET.BBND.P2?format=json&per_page=1000",
@@ -4316,7 +4316,7 @@
       ],
       "version_id": "output-per-worker-9a3e8b666751843c",
       "retrieved_at": "2026-12-28T21:03:48+00:00",
-      "last_verified_at": "2026-12-30T18:02:28+00:00",
+      "last_verified_at": "2026-12-31T18:13:06+00:00",
       "publication_date": null,
       "source_metadata": {
         "url": "https://api.worldbank.org/v2/country/WLD/indicator/SL.GDP.PCAP.EM.KD?format=json&per_page=1000",
@@ -5049,7 +5049,7 @@
       ],
       "version_id": "ic3-losses-8268443c642b650a",
       "retrieved_at": "2026-12-28T21:04:09+00:00",
-      "last_verified_at": "2026-12-30T18:02:30+00:00",
+      "last_verified_at": "2026-12-31T18:13:26+00:00",
       "publication_date": "2025-04-23",
       "source_metadata": {
         "retrieved_at": "2026-12-28T21:04:09+00:00",
@@ -5086,71 +5086,71 @@
   ],
   "jobs": [
     {
-      "id": "e915aa56-bdca-4480-b874-29183aaf0b57",
+      "id": "7cf9bb99-f188-402a-8a64-b7ee5f98bb80",
       "metric": "training-compute",
       "source": "epoch",
       "status": "ok",
-      "started_at": "2026-12-30T18:02:01+00:00",
-      "finished_at": "2026-12-30T18:02:02+00:00",
+      "started_at": "2026-12-31T18:12:08+00:00",
+      "finished_at": "2026-12-31T18:12:08+00:00",
       "records": 51,
       "cache": "network"
     },
     {
-      "id": "9659870c-a65b-4919-94e8-56c8db69ed36",
+      "id": "90215919-6b54-4fd8-924b-6aacd58534ff",
       "metric": "model-parameters",
       "source": "epoch",
       "status": "ok",
-      "started_at": "2026-12-30T18:02:02+00:00",
-      "finished_at": "2026-12-30T18:02:02+00:00",
+      "started_at": "2026-12-31T18:12:08+00:00",
+      "finished_at": "2026-12-31T18:12:09+00:00",
       "records": 55,
       "cache": "network"
     },
     {
-      "id": "cd94bc9d-77e0-4521-916f-3fbca4c81d2a",
+      "id": "e36b2425-969d-4fbd-884a-9f016f6b78ed",
       "metric": "renewable-electricity",
       "source": "worldbank",
       "status": "ok",
-      "started_at": "2026-12-30T18:02:02+00:00",
-      "finished_at": "2026-12-30T18:02:04+00:00",
+      "started_at": "2026-12-31T18:12:09+00:00",
+      "finished_at": "2026-12-31T18:13:03+00:00",
       "records": 32,
       "cache": "network"
     },
     {
-      "id": "7e354a64-ea82-4bd7-94c0-a95706706c72",
+      "id": "1041cd10-eba6-45a1-b212-e7a9a12d5b31",
       "metric": "broadband",
       "source": "worldbank",
       "status": "ok",
-      "started_at": "2026-12-30T18:02:04+00:00",
-      "finished_at": "2026-12-30T18:02:12+00:00",
+      "started_at": "2026-12-31T18:13:03+00:00",
+      "finished_at": "2026-12-31T18:13:05+00:00",
       "records": 21,
       "cache": "network"
     },
     {
-      "id": "cadf880c-6a2e-4a44-8ac8-6a89bca05ae7",
+      "id": "c6906adb-724f-4a82-bbac-e96a1cfdf42e",
       "metric": "output-per-worker",
       "source": "worldbank",
       "status": "ok",
-      "started_at": "2026-12-30T18:02:12+00:00",
-      "finished_at": "2026-12-30T18:02:28+00:00",
+      "started_at": "2026-12-31T18:13:05+00:00",
+      "finished_at": "2026-12-31T18:13:07+00:00",
       "records": 35,
       "cache": "network"
     },
     {
-      "id": "7ea18366-00b8-4197-8c7c-0f22516660d6",
+      "id": "97f0a54a-e429-40bd-8f17-433f0a68eb45",
       "metric": "research-spending",
       "source": "worldbank",
       "status": "error",
-      "started_at": "2026-12-30T18:02:28+00:00",
-      "finished_at": "2026-12-30T18:02:30+00:00",
+      "started_at": "2026-12-31T18:13:07+00:00",
+      "finished_at": "2026-12-31T18:13:26+00:00",
       "error": "Observation outside declared bounds"
     },
     {
-      "id": "87334f39-b1c1-4af9-891a-03258fa532b8",
+      "id": "1769cf61-78df-4caf-8538-066f770442d6",
       "metric": "ic3-losses",
       "source": "ic3",
       "status": "ok",
-      "started_at": "2026-12-30T18:02:30+00:00",
-      "finished_at": "2026-12-30T18:02:30+00:00",
+      "started_at": "2026-12-31T18:13:26+00:00",
+      "finished_at": "2026-12-31T18:13:26+00:00",
       "records": 2,
       "cache": "manual"
     },
@@ -5158,7 +5158,7 @@
       "source": "crossref",
       "status": "ok",
       "records": 12,
-      "finished_at": "2026-12-30T18:02:34+00:00"
+      "finished_at": "2026-12-31T18:13:28+00:00"
     }
   ],
   "issues": [
@@ -5167,127 +5167,127 @@
       "source": "worldbank",
       "severity": "error",
       "message": "Observation outside declared bounds",
-      "created_at": "2026-12-30T18:02:30+00:00"
+      "created_at": "2026-12-31T18:13:26+00:00"
     }
   ],
   "publications": [
     {
-      "id": "10.35429/jbeb.2026.10.21.2.1.7",
-      "title": "Effect of artificial light on natural fibers (Wool and cotton) dyed with sunflower  flower extract (Helianthus annuus L)",
-      "url": "https://doi.org/10.35429/jbeb.2026.10.21.2.1.7",
-      "publication_date": "2026-12-30",
+      "id": "10.17135/jdhs.2026.26.4.427",
+      "title": "Feasibility and Usability of a Three-Dimensionally Printed Periodontal Instrumentation Practice Aid and an Artificial Intelligence-Based Hand Posture Feedback Application in Dental Hygiene Students: A Pilot Study",
+      "url": "https://doi.org/10.17135/jdhs.2026.26.4.427",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.54105/ijdcn.a5039.07011226",
-      "title": "Artificial Intelligence-Related Learning Risks in Higher Education",
-      "url": "https://doi.org/10.54105/ijdcn.a5039.07011226",
-      "publication_date": "2026-12-30",
+      "id": "10.71086/iajse/v13i4/iajse13140",
+      "title": "Evaluating Artificial Intelligence-Driven Supply Chain Cost Reduction in Engineering Projects Through Systematic Literature Review and Quantitative Evidence Synthesis",
+      "url": "https://doi.org/10.71086/iajse/v13i4/iajse13140",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.66434/ijsie.v1i2si.571",
-      "title": "Artificial intelligence as a catalyst for equity and inclusive digital pedagogy in open and distance e-learning",
-      "url": "https://doi.org/10.66434/ijsie.v1i2si.571",
-      "publication_date": "2026-12-30",
+      "id": "10.13181/mji.oa.268449",
+      "title": "Development of an artificial intelligence-based diagnostic model for large vessel occlusion stroke using a combination of clinical, laboratory, and imaging data",
+      "url": "https://doi.org/10.13181/mji.oa.268449",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.1186/s13071-026-07685-7",
-      "title": "Comparison of traditional and artificial intelligence methods for detection of enteric pathogens in feces of dogs with diarrhea",
-      "url": "https://doi.org/10.1186/s13071-026-07685-7",
-      "publication_date": "2026-12-30",
+      "id": "10.31958/i-tourism.v6i2.17979",
+      "title": "&lt;b&gt;Peluang Pemanfaatan &lt;i&gt;Artificial Intelligence&lt;/i&gt; Untuk Penguatan Layanan &lt;i&gt;Halal Hospitality&lt;/i&gt;: Kajian Konseptual Savana Hotel Malang&lt;/b&gt;",
+      "url": "https://doi.org/10.31958/i-tourism.v6i2.17979",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.29228/jatos.97283",
-      "title": "Artificial Intelligence in Tourism Information Technologies: A Comparative Study from an Interconnectivity Perspective",
-      "url": "https://doi.org/10.29228/jatos.97283",
-      "publication_date": "2026-12-30",
+      "id": "10.61127/idusos.2056245",
+      "title": "Green Energy and Environmental Performance: A Statistical Intelligence And Artificial Intelligence Framework For Sustainable Decision-Making",
+      "url": "https://doi.org/10.61127/idusos.2056245",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.58346/jowua.2026.i4.088",
-      "title": "Dynamic Intent-Based Network Management through Large Language Model Assisted Edge Intelligence",
-      "url": "https://doi.org/10.58346/jowua.2026.i4.088",
-      "publication_date": "2026-12-30",
+      "id": "10.62123/aqila.v3i2.176",
+      "title": "Artificial Intelligence-Based Smart Waste Management System Using Support Vector Machine (SVM) for Automated Waste Classification",
+      "url": "https://doi.org/10.62123/aqila.v3i2.176",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.59784/glosains.v7i6.1152",
-      "title": "Artificial Intelligence and Three Levels of Defense Strategy: Indonesia and Major Powers",
-      "url": "https://doi.org/10.59784/glosains.v7i6.1152",
-      "publication_date": "2026-12-30",
+      "id": "10.32676/n.12.1.9",
+      "title": "Odnos kulturne inteligencije, interkulturne osjetljivosti i učinkovitosti međukulturnih timova",
+      "url": "https://doi.org/10.32676/n.12.1.9",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.21054/deuifd.1999158",
-      "title": "Sufi Guidance in the Age of Artificial Intelligence: Gemini’s Representation of Yasawī",
-      "url": "https://doi.org/10.21054/deuifd.1999158",
-      "publication_date": "2026-12-30",
+      "id": "10.66795/jafep47",
+      "title": "&lt;b&gt;The Intersection of Artificial Intelligence, National Security, and Geopolitical Competition&lt;/b&gt;",
+      "url": "https://doi.org/10.66795/jafep47",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.1057/s41599-026-09651-1",
-      "title": "Attitudes towards risks and benefits of using generative artificial intelligence (GenAI) for African American family members of a person with dementia",
-      "url": "https://doi.org/10.1057/s41599-026-09651-1",
-      "publication_date": "2026-12-30",
+      "id": "10.22214/ijraset.2026.86105",
+      "title": "PedaGoVision AI: An AI-Driven Teaching Intelligence and Performance Analytics System",
+      "url": "https://doi.org/10.22214/ijraset.2026.86105",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.1001/jamaophthalmol.2026.6034",
-      "title": "Artificial Intelligence Meets Medicine—A Decade of Progress, Promises, and Perils",
-      "url": "https://doi.org/10.1001/jamaophthalmol.2026.6034",
-      "publication_date": "2026-12-30",
+      "id": "10.22214/ijraset.2026.86325",
+      "title": "Artificial Intelligence (AI) in Pharmacy: Applications and Future Perspectives",
+      "url": "https://doi.org/10.22214/ijraset.2026.86325",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.1038/s41746-026-03275-0",
-      "title": "An artificial intelligence framework for end-to-end rare disease phenotyping from clinical notes using large language models",
-      "url": "https://doi.org/10.1038/s41746-026-03275-0",
-      "publication_date": "2026-12-30",
+      "id": "10.46661/revintpensampolit.717",
+      "title": "La (de)colonialidad de la inteligencia artificial",
+      "url": "https://doi.org/10.46661/revintpensampolit.717",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     },
     {
-      "id": "10.66766/risr.2026.2.05",
-      "title": "ARTIFICIAL INTELLIGENCE IN THE ROMANIAN ACADEMIC ENVIRONMENT: INSTITUTIONAL ETHICAL PRINCIPLES AND VALUES",
-      "url": "https://doi.org/10.66766/risr.2026.2.05",
-      "publication_date": "2026-12-30",
+      "id": "10.63754/jcn.v4i4.418",
+      "title": "EVOLUSI OPEN SOURCE INTELLIGENCE DALAM PERTAHANAN INDONESIA: DARI PERJUANGAN HINGGA EKSPLOITASI JEJAK DIGITAL PERSONEL MILITER",
+      "url": "https://doi.org/10.63754/jcn.v4i4.418",
+      "publication_date": "2026-12-31",
       "category": "ai-capabilities",
-      "retrieved_at": "2026-12-30T18:02:34+00:00",
+      "retrieved_at": "2026-12-31T18:13:28+00:00",
       "verification_status": "discovered",
       "note": "Bibliographic discovery only; results and peer-review status have not been independently assessed."
     }
@@ -7051,5 +7051,5 @@
       "note": "Snapshot coverage and mechanical change prompts; discoveries are unreviewed. No inference of technological acceleration or weekly observation frequency."
     }
   ],
-  "snapshot_id": "ed252a80c7c28540fb1eaf9d"
+  "snapshot_id": "817c94b4c5cd8059e56c9076"
 }
