@@ -1,5 +1,14 @@
 # Operating the Exponential Index
 
+## First-run initialization through the protected admin page
+
+After configuring D1 and the four Access/runtime variables, visit `https://0daynova.cypherionx.workers.dev/exponential-index/admin` and sign in using the allowed Cloudflare account. A new or empty database displays the deployed snapshot ID, date and record counts with an **Initialize research database** button. Clicking it sends an authenticated same-origin POST. It creates the canonical tables and imports the packaged sources, registered metrics, immutable dataset/model/prediction history, publications and existing report approvals. It never generates a report approval or changes the public dashboard.
+
+Schema and seed writes share a single D1 batch transaction. Failure rolls back the initialization; retries preserve existing rows and a completed setup is detected. The audit record identifies the authenticated administrator and source snapshot. A changed snapshot requires reloading the setup preview. No public setup endpoint, account API token, pasted SQL or browser-stored admin password is used. The initial owner sign-in and initialization remain actions for the owner; deployment alone does not mark the remote database initialized.
+
+`server/setup-schema.mjs` is generated from `schema.sql` by `python scripts/build_setup_schema.py`; use `--check` to detect drift. The tests exercise rollback, repeat initialization, source-backed counts, authentication and origin enforcement. A CLI seed remains available as an alternative for operators with authenticated Cloudflare access; do not run both paths as competing synchronization systems.
+
+
 ## Runtime prerequisite: static-only deployments
 
 Cloudflare cannot attach D1 bindings or runtime variables to a Worker version that only contains static assets. The repository now includes a root `wrangler.jsonc` with `main: exponential-index/server/worker.mjs`, the existing asset directory and selective API routing. Root `package.json` / `package-lock.json` install the server dependencies during Workers Builds. Use the repository root as the build root and `npx wrangler deploy` (or `npm run deploy`) as the deploy command. No frontend compilation is needed. Do not deploy with a separate config that omits `main`.

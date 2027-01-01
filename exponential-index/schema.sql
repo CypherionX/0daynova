@@ -25,3 +25,5 @@ CREATE TRIGGER IF NOT EXISTS immutable_observations BEFORE UPDATE ON observation
 CREATE TRIGGER IF NOT EXISTS retain_predictions BEFORE DELETE ON predictions BEGIN SELECT RAISE(ABORT,'Predictions cannot be deleted'); END;
 CREATE TRIGGER IF NOT EXISTS retain_observations BEFORE DELETE ON observations BEGIN SELECT RAISE(ABORT,'Observations cannot be deleted'); END;
 CREATE TRIGGER IF NOT EXISTS immutable_versions BEFORE UPDATE ON dataset_versions BEGIN SELECT RAISE(ABORT,'Dataset versions are immutable'); END;
+
+CREATE TABLE IF NOT EXISTS application_migrations (id TEXT PRIMARY KEY, applied_at TEXT NOT NULL, actor TEXT NOT NULL, snapshot_id TEXT NOT NULL);

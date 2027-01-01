@@ -4,7 +4,7 @@
   "scripts": {
     "build": "node --check exponential-index/server/worker.mjs",
     "deploy": "wrangler deploy",
-    "test:worker": "node --test exponential-index/server/worker.test.mjs"
+    "test:worker": "node --test exponential-index/server/worker.test.mjs exponential-index/server/setup.test.mjs"
   },
   "dependencies": {
     "jose": "6.3.1"
