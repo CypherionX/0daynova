@@ -4028,5 +4028,1157 @@
       "improvement": 0.8113712959762047,
       "label": "Heuristic split-fit candidate; not a significance test or evidence of causation"
     }
+  },
+  "training-compute-60df9938f55dcb0d-1.0.0": {
+    "growth": {
+      "change_percent": 2.35e+27,
+      "cagr_percent": 115.6899154946517,
+      "doubling_years": 0.9017468162813878
+    },
+    "rolling_average": [
+      {
+        "year": 1950,
+        "value": 40.0
+      },
+      {
+        "year": 1957,
+        "value": 347467.46886809095
+      },
+      {
+        "year": 1959,
+        "value": 200231644.9792454
+      },
+      {
+        "year": 1960,
+        "value": 440231631.64591205
+      },
+      {
+        "year": 1962,
+        "value": 440519750.0
+      },
+      {
+        "year": 1963,
+        "value": 248019750.0
+      },
+      {
+        "year": 1965,
+        "value": 8379750.0
+      },
+      {
+        "year": 1966,
+        "value": 43165686.666666664
+      },
+      {
+        "year": 1975,
+        "value": 37393686.666666664
+      },
+      {
+        "year": 1980,
+        "value": 128279766.66666667
+      },
+      {
+        "year": 1983,
+        "value": 200974080.0
+      },
+      {
+        "year": 1986,
+        "value": 423886080.0
+      },
+      {
+        "year": 1987,
+        "value": 9775307520.0
+      },
+      {
+        "year": 1988,
+        "value": 9766115853.333334
+      },
+      {
+        "year": 1989,
+        "value": 508320827333.3333
+      },
+      {
+        "year": 1990,
+        "value": 525136559813.3333
+      },
+      {
+        "year": 1991,
+        "value": 550195751480.0
+      },
+      {
+        "year": 1992,
+        "value": 6128802274277.567
+      },
+      {
+        "year": 1993,
+        "value": 10392400586981.568
+      },
+      {
+        "year": 1994,
+        "value": 16574542586981.568
+      },
+      {
+        "year": 1995,
+        "value": 10562338312704.0
+      },
+      {
+        "year": 1996,
+        "value": 6566392800000.0
+      },
+      {
+        "year": 1997,
+        "value": 10863092800000.0
+      },
+      {
+        "year": 1998,
+        "value": 11734890400000.0
+      },
+      {
+        "year": 1999,
+        "value": 14112179200000.0
+      },
+      {
+        "year": 2000,
+        "value": 2116608179200000.0
+      },
+      {
+        "year": 2001,
+        "value": 2136671200000000.0
+      },
+      {
+        "year": 2003,
+        "value": 2689623066666666.5
+      },
+      {
+        "year": 2004,
+        "value": 1503983066666666.8
+      },
+      {
+        "year": 2005,
+        "value": 1521599066666666.8
+      },
+      {
+        "year": 2006,
+        "value": 1214376000000000.0
+      },
+      {
+        "year": 2007,
+        "value": 4.83435816e+17
+      },
+      {
+        "year": 2008,
+        "value": 4.833972005382e+17
+      },
+      {
+        "year": 2009,
+        "value": 4.845427512582e+17
+      },
+      {
+        "year": 2010,
+        "value": 1.9380617924866668e+16
+      },
+      {
+        "year": 2011,
+        "value": 3.671395072e+16
+      },
+      {
+        "year": 2012,
+        "value": 2.3532e+17
+      },
+      {
+        "year": 2013,
+        "value": 1.0882453333333334e+18
+      },
+      {
+        "year": 2014,
+        "value": 1.0027091200033333e+20
+      },
+      {
+        "year": 2015,
+        "value": 2.26737578667e+20
+      },
+      {
+        "year": 2016,
+        "value": 2.432533333334e+21
+      },
+      {
+        "year": 2017,
+        "value": 2.6143333333336667e+21
+      },
+      {
+        "year": 2018,
+        "value": 5.402316666667001e+21
+      },
+      {
+        "year": 2019,
+        "value": 3.9106983336666666e+22
+      },
+      {
+        "year": 2020,
+        "value": 1.4349265000333334e+23
+      },
+      {
+        "year": 2021,
+        "value": 8.229113333366666e+23
+      },
+      {
+        "year": 2022,
+        "value": 1.7008333333333335e+24
+      },
+      {
+        "year": 2023,
+        "value": 1.8262833333666666e+25
+      },
+      {
+        "year": 2024,
+        "value": 3.0247166667e+25
+      },
+      {
+        "year": 2025,
+        "value": 1.29333666667e+26
+      },
+      {
+        "year": 2026,
+        "value": 4.260003333333333e+26
+      }
+    ],
+    "model_version": "1.0.0",
+    "forecast": {
+      "selected": "persistence",
+      "sample_size": 20,
+      "training_start": 2007,
+      "training_end": 2026,
+      "candidates": [
+        {
+          "name": "persistence",
+          "mae": 1.204989070065e+26,
+          "holdouts": 8,
+          "validation_horizon_years": 1,
+          "errors": [
+            9.899005001e+22,
+            2.0626599999e+23,
+            1.733e+24,
+            6.945000000000002e+23,
+            4.7258500001e+25,
+            1.2000000001e+25,
+            2.62001e+26,
+            6.39999e+26
+          ]
+        },
+        {
+          "name": "linear",
+          "mae": 1.5235704783387806e+26,
+          "holdouts": 8,
+          "validation_horizon_years": 1,
+          "errors": [
+            1.0285180957950981e+23,
+            2.7693652248297312e+23,
+            1.9268865063297379e+24,
+            2.0957123371270517e+24,
+            4.877027432367229e+25,
+            2.518867677949271e+25,
+            2.80529674283231e+26,
+            8.599653701091092e+26
+          ]
+        },
+        {
+          "name": "exponential",
+          "mae": 5.5116593800345e+26,
+          "holdouts": 8,
+          "validation_horizon_years": 1,
+          "errors": [
+            6.372801458633409e+22,
+            5.7084866762367e+23,
+            1.8118660057495105e+24,
+            1.5807674706461332e+25,
+            1.443863733589183e+25,
+            2.8807094433073584e+26,
+            7.809116533402609e+26,
+            3.3076521516262905e+27
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "name": "logistic",
+          "reason": "Saturating models require a declared positive ceiling and values strictly within bounds"
+        },
+        {
+          "name": "gompertz",
+          "reason": "Saturating models require a declared positive ceiling and values strictly within bounds"
+        }
+      ],
+      "points": [
+        {
+          "year": 2027,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2028,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2029,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2030,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2031,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2032,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2033,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2034,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2035,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2036,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2037,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2038,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2039,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2040,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2041,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2042,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2043,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2044,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2045,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2046,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2047,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2048,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2049,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        {
+          "year": 2050,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        }
+      ],
+      "targets": {
+        "2030": {
+          "year": 2030,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        "2035": {
+          "year": 2035,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        },
+        "2050": {
+          "year": 2050,
+          "value": 9.4e+26,
+          "interval": null,
+          "scenarios": {
+            "conservative": 9.4e+26,
+            "baseline": 9.4e+26,
+            "accelerated": 9.4e+26
+          }
+        }
+      },
+      "max_projection_year": 2064,
+      "assumptions": [
+        "Model selected by mean absolute error over expanding-window holdouts in original units.",
+        "Recent window capped at 20 observations; no interpolation of missing years.",
+        "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+        "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+        "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+        "No projection beyond twice the observed training span; declared physical bounds always applied."
+      ]
+    },
+    "change_point": {
+      "year": 2023,
+      "improvement": 0.8779253899797922,
+      "label": "Heuristic split-fit candidate; not a significance test or evidence of causation"
+    }
+  },
+  "model-parameters-06db568fd11fb093-1.0.0": {
+    "growth": {
+      "change_percent": 6999999999900.0,
+      "cagr_percent": 38.89885267668048,
+      "doubling_years": 2.1095502858573045
+    },
+    "rolling_average": [
+      {
+        "year": 1950,
+        "value": 40.0
+      },
+      {
+        "year": 1952,
+        "value": 40.0
+      },
+      {
+        "year": 1955,
+        "value": 101.66666666666667
+      },
+      {
+        "year": 1957,
+        "value": 421.6666666666667
+      },
+      {
+        "year": 1959,
+        "value": 1283.3333333333333
+      },
+      {
+        "year": 1960,
+        "value": 1541.6666666666667
+      },
+      {
+        "year": 1966,
+        "value": 1895.3333333333333
+      },
+      {
+        "year": 1969,
+        "value": 1837.0
+      },
+      {
+        "year": 1973,
+        "value": 1622.6666666666667
+      },
+      {
+        "year": 1975,
+        "value": 8135.666666666667
+      },
+      {
+        "year": 1980,
+        "value": 387511.0
+      },
+      {
+        "year": 1981,
+        "value": 388757.3333333333
+      },
+      {
+        "year": 1982,
+        "value": 384857.3333333333
+      },
+      {
+        "year": 1983,
+        "value": 4773.333333333333
+      },
+      {
+        "year": 1984,
+        "value": 6513.0
+      },
+      {
+        "year": 1986,
+        "value": 3453.0
+      },
+      {
+        "year": 1987,
+        "value": 9554.666666666666
+      },
+      {
+        "year": 1988,
+        "value": 9783.0
+      },
+      {
+        "year": 1989,
+        "value": 12796.333333333334
+      },
+      {
+        "year": 1990,
+        "value": 30900.0
+      },
+      {
+        "year": 1991,
+        "value": 30362.0
+      },
+      {
+        "year": 1992,
+        "value": 35442.0
+      },
+      {
+        "year": 1993,
+        "value": 563916.6666666666
+      },
+      {
+        "year": 1994,
+        "value": 689121.3333333334
+      },
+      {
+        "year": 1995,
+        "value": 34014121.333333336
+      },
+      {
+        "year": 1996,
+        "value": 33465869.0
+      },
+      {
+        "year": 1997,
+        "value": 33348540.666666668
+      },
+      {
+        "year": 1998,
+        "value": 35207.333333333336
+      },
+      {
+        "year": 1999,
+        "value": 68005.0
+      },
+      {
+        "year": 2000,
+        "value": 2359660.0
+      },
+      {
+        "year": 2001,
+        "value": 2343660.0
+      },
+      {
+        "year": 2003,
+        "value": 6274414.666666667
+      },
+      {
+        "year": 2004,
+        "value": 5337421.333333333
+      },
+      {
+        "year": 2005,
+        "value": 5335325.0
+      },
+      {
+        "year": 2006,
+        "value": 2633903.6666666665
+      },
+      {
+        "year": 2007,
+        "value": 100001268570.33333
+      },
+      {
+        "year": 2008,
+        "value": 100001882133.33333
+      },
+      {
+        "year": 2009,
+        "value": 100033948800.0
+      },
+      {
+        "year": 2010,
+        "value": 57370466.666666664
+      },
+      {
+        "year": 2011,
+        "value": 103357752.0
+      },
+      {
+        "year": 2012,
+        "value": 636691085.3333334
+      },
+      {
+        "year": 2013,
+        "value": 7279936085.333333
+      },
+      {
+        "year": 2014,
+        "value": 27900000000.0
+      },
+      {
+        "year": 2015,
+        "value": 27423894933.333332
+      },
+      {
+        "year": 2016,
+        "value": 21814600618.666668
+      },
+      {
+        "year": 2017,
+        "value": 4047933952.0
+      },
+      {
+        "year": 2018,
+        "value": 5957372352.0
+      },
+      {
+        "year": 2019,
+        "value": 38233333333.333336
+      },
+      {
+        "year": 2020,
+        "value": 93533333333.33333
+      },
+      {
+        "year": 2021,
+        "value": 615200000000.0
+      },
+      {
+        "year": 2022,
+        "value": 761983333333.3334
+      },
+      {
+        "year": 2023,
+        "value": 1303783333333.3333
+      },
+      {
+        "year": 2024,
+        "value": 1003783333333.3334
+      },
+      {
+        "year": 2025,
+        "value": 1823666666666.6667
+      },
+      {
+        "year": 2026,
+        "value": 2157000000000.0
+      }
+    ],
+    "model_version": "1.0.0",
+    "forecast": {
+      "selected": "exponential",
+      "sample_size": 20,
+      "training_start": 2007,
+      "training_end": 2026,
+      "candidates": [
+        {
+          "name": "persistence",
+          "mae": 939162500000.0,
+          "holdouts": 8,
+          "validation_horizon_years": 1,
+          "errors": [
+            94000000000.0,
+            74600000000.0,
+            1396400000000.0,
+            1030650000000.0,
+            1259650000000.0,
+            1129000000000.0,
+            2329000000000.0,
+            200000000000.0
+          ]
+        },
+        {
+          "name": "linear",
+          "mae": 863026705497.9521,
+          "holdouts": 8,
+          "validation_horizon_years": 1,
+          "errors": [
+            100000000000.0,
+            174600000000.0,
+            1528657595172.2197,
+            91165208401.75244,
+            1290607105030.8,
+            181492953491.11768,
+            2123104993769.4119,
+            1414585788118.316
+          ]
+        },
+        {
+          "name": "exponential",
+          "mae": 701819191200.881,
+          "holdouts": 8,
+          "validation_horizon_years": 1,
+          "errors": [
+            90456513176.34181,
+            148150944895.25223,
+            1505083497393.9468,
+            304810556868.29584,
+            1318643302244.212,
+            439324552465.51685,
+            1277018983951.1785,
+            531065178612.3037
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "name": "logistic",
+          "reason": "Saturating models require a declared positive ceiling and values strictly within bounds"
+        },
+        {
+          "name": "gompertz",
+          "reason": "Saturating models require a declared positive ceiling and values strictly within bounds"
+        }
+      ],
+      "points": [
+        {
+          "year": 2027,
+          "value": 5583418476751.164,
+          "interval": null,
+          "scenarios": {
+            "conservative": 4470051086050.698,
+            "baseline": 5583418476751.164,
+            "accelerated": 6696785867451.629
+          }
+        },
+        {
+          "year": 2028,
+          "value": 9665509380854.203,
+          "interval": null,
+          "scenarios": {
+            "conservative": 6919305628512.521,
+            "baseline": 9665509380854.203,
+            "accelerated": 12411713133195.883
+          }
+        },
+        {
+          "year": 2029,
+          "value": 16732056173181.674,
+          "interval": null,
+          "scenarios": {
+            "conservative": 11159233703909.004,
+            "baseline": 16732056173181.674,
+            "accelerated": 22304878642454.344
+          }
+        },
+        {
+          "year": 2030,
+          "value": 28965023233753.664,
+          "interval": null,
+          "scenarios": {
+            "conservative": 18499013940252.195,
+            "baseline": 28965023233753.664,
+            "accelerated": 39431032527255.125
+          }
+        },
+        {
+          "year": 2031,
+          "value": 50141630069148.586,
+          "interval": null,
+          "scenarios": {
+            "conservative": 31204978041489.152,
+            "baseline": 50141630069148.586,
+            "accelerated": 69078282096808.016
+          }
+        },
+        {
+          "year": 2032,
+          "value": 86800657665674.62,
+          "interval": null,
+          "scenarios": {
+            "conservative": 53200394599404.77,
+            "baseline": 86800657665674.62,
+            "accelerated": 120400920731944.47
+          }
+        },
+        {
+          "year": 2033,
+          "value": 150261452625357.78,
+          "interval": null,
+          "scenarios": {
+            "conservative": 91276871575214.67,
+            "baseline": 150261452625357.78,
+            "accelerated": 209246033675500.88
+          }
+        },
+        {
+          "year": 2034,
+          "value": 260119044628060.78,
+          "interval": null,
+          "scenarios": {
+            "conservative": 157191426776836.47,
+            "baseline": 260119044628060.78,
+            "accelerated": 363046662479285.06
+          }
+        },
+        {
+          "year": 2035,
+          "value": 450294577857665.4,
+          "interval": null,
+          "scenarios": {
+            "conservative": 271296746714599.22,
+            "baseline": 450294577857665.4,
+            "accelerated": 629292409000731.5
+          }
+        },
+        {
+          "year": 2036,
+          "value": 779509270987609.4,
+          "interval": null,
+          "scenarios": {
+            "conservative": 468825562592565.6,
+            "baseline": 779509270987609.4,
+            "accelerated": 1090192979382653.0
+          }
+        },
+        {
+          "year": 2037,
+          "value": 1349415989964913.2,
+          "interval": null,
+          "scenarios": {
+            "conservative": 810769593978947.9,
+            "baseline": 1349415989964913.2,
+            "accelerated": 1888062385950878.5
+          }
+        },
+        {
+          "year": 2038,
+          "value": 2335986987898113.0,
+          "interval": null,
+          "scenarios": {
+            "conservative": 1402712192738867.8,
+            "baseline": 2335986987898113.0,
+            "accelerated": 3269261783057358.0
+          }
+        },
+        {
+          "year": 2039,
+          "value": 4043849523208292.5,
+          "interval": null,
+          "scenarios": {
+            "conservative": 2427429713924975.5,
+            "baseline": 4043849523208292.5,
+            "accelerated": 5660269332491609.0
+          }
+        },
+        {
+          "year": 2040,
+          "value": 7000346770367018.0,
+          "interval": null,
+          "scenarios": {
+            "conservative": 4201328062220210.5,
+            "baseline": 7000346770367018.0,
+            "accelerated": 9799365478513824.0
+          }
+        },
+        {
+          "year": 2041,
+          "value": 1.211836756638487e+16,
+          "interval": null,
+          "scenarios": {
+            "conservative": 7272140539830922.0,
+            "baseline": 1.211836756638487e+16,
+            "accelerated": 1.6964594592938816e+16
+          }
+        },
+        {
+          "year": 2042,
+          "value": 2.0978222549724964e+16,
+          "interval": null,
+          "scenarios": {
+            "conservative": 1.2588053529834978e+16,
+            "baseline": 2.0978222549724964e+16,
+            "accelerated": 2.9368391569614948e+16
+          }
+        },
+        {
+          "year": 2043,
+          "value": 3.631560265316119e+16,
+          "interval": null,
+          "scenarios": {
+            "conservative": 2.1790481591896716e+16,
+            "baseline": 3.631560265316119e+16,
+            "accelerated": 5.084072371442566e+16
+          }
+        },
+        {
+          "year": 2044,
+          "value": 6.286628873996662e+16,
+          "interval": null,
+          "scenarios": {
+            "conservative": 3.7720893243979976e+16,
+            "baseline": 6.286628873996662e+16,
+            "accelerated": 8.801168423595326e+16
+          }
+        },
+        {
+          "year": 2045,
+          "value": 1.0882843657264288e+17,
+          "interval": null,
+          "scenarios": {
+            "conservative": 6.529818194358573e+16,
+            "baseline": 1.0882843657264288e+17,
+            "accelerated": 1.5235869120170003e+17
+          }
+        },
+        {
+          "year": 2046,
+          "value": 1.8839395237461002e+17,
+          "interval": null,
+          "scenarios": {
+            "conservative": 1.13037491424766e+17,
+            "baseline": 1.8839395237461002e+17,
+            "accelerated": 2.63750413324454e+17
+          }
+        },
+        {
+          "year": 2047,
+          "value": 3.261305813911607e+17,
+          "interval": null,
+          "scenarios": {
+            "conservative": 1.9567946883469642e+17,
+            "baseline": 3.261305813911607e+17,
+            "accelerated": 4.5658169394762496e+17
+          }
+        },
+        {
+          "year": 2048,
+          "value": 5.6456778350848006e+17,
+          "interval": null,
+          "scenarios": {
+            "conservative": 3.38741790105088e+17,
+            "baseline": 5.6456778350848006e+17,
+            "accelerated": 7.90393776911872e+17
+          }
+        },
+        {
+          "year": 2049,
+          "value": 9.773287154367945e+17,
+          "interval": null,
+          "scenarios": {
+            "conservative": 5.863983492620767e+17,
+            "baseline": 9.773287154367945e+17,
+            "accelerated": 1.3682590816115123e+18
+          }
+        },
+        {
+          "year": 2050,
+          "value": 1.691863131263838e+18,
+          "interval": null,
+          "scenarios": {
+            "conservative": 1.0151189987583027e+18,
+            "baseline": 1.691863131263838e+18,
+            "accelerated": 2.368607263769373e+18
+          }
+        }
+      ],
+      "targets": {
+        "2030": {
+          "year": 2030,
+          "value": 28965023233753.664,
+          "interval": null,
+          "scenarios": {
+            "conservative": 18499013940252.195,
+            "baseline": 28965023233753.664,
+            "accelerated": 39431032527255.125
+          }
+        },
+        "2035": {
+          "year": 2035,
+          "value": 450294577857665.4,
+          "interval": null,
+          "scenarios": {
+            "conservative": 271296746714599.22,
+            "baseline": 450294577857665.4,
+            "accelerated": 629292409000731.5
+          }
+        },
+        "2050": {
+          "year": 2050,
+          "value": 1.691863131263838e+18,
+          "interval": null,
+          "scenarios": {
+            "conservative": 1.0151189987583027e+18,
+            "baseline": 1.691863131263838e+18,
+            "accelerated": 2.368607263769373e+18
+          }
+        }
+      },
+      "max_projection_year": 2064,
+      "assumptions": [
+        "Model selected by mean absolute error over expanding-window holdouts in original units.",
+        "Recent window capped at 20 observations; no interpolation of missing years.",
+        "Long-horizon projections extend beyond the validation horizon; not causal predictions.",
+        "Conservative/baseline/accelerated multiply projected change by 0.6/1/1.4; subjective scenarios, not confidence bounds.",
+        "Energy, capital, chips, regulation, physical limits, saturation, engineering bottlenecks and disruptions are unmeasured constraints; scenario adjustments express user assumptions, not fitted causal effects.",
+        "No projection beyond twice the observed training span; declared physical bounds always applied."
+      ]
+    },
+    "change_point": {
+      "year": 2021,
+      "improvement": 0.8113712959762047,
+      "label": "Heuristic split-fit candidate; not a significance test or evidence of causation"
+    }
   }
 }
