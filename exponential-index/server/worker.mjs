@@ -22,7 +22,9 @@ async function handle(request,env){const url=new URL(request.url);if(url.pathnam
  if(route==='setup'&&request.method==='POST'){const input=await body(request,env);try{return reply(await initializeResearch(env,actor,url.origin,input));}catch(e){if(e.status)fail(e.status,e.message);throw e;}}
  const database=await inspectSetup(db);if(!database.ready)fail(409,'Initialize the research database from the administration page first');await rate(db,actor);
  if(request.method==='GET'){
-  if(route==='overview'){const results=await Promise.all(['sources','categories','metrics','ingestion_jobs','data_quality_issues','reports','audit_logs','predictions'].map(async t=>({table:t,rows:(await db.prepare('SELECT * FROM '+t+' LIMIT 300').all()).results})));return reply(Object.fromEntries(results.map(r=>[r.table,r.rows])));}
+  const latestMatch=route.match(/^metrics\/([a-z0-9][a-z0-9-]{1,79})\/latest$/);
+  if(latestMatch){const metric=await db.prepare('SELECT id,unit,metadata_json FROM metrics WHERE id=?').bind(latestMatch[1]).first();if(!metric)fail(404,'Unknown measurement');const version=await db.prepare('SELECT id FROM dataset_versions WHERE metric_id=? ORDER BY retrieved_at DESC LIMIT 1').bind(metric.id).first();return reply({metric_id:metric.id,unit:metric.unit,bounds:JSON.parse(metric.metadata_json).bounds,version_id:version?.id||null});}
+  if(route==='overview'){const results=await Promise.all(Object.entries({sources:'name',categories:'sort_order',metrics:'name',ingestion_jobs:'started_at DESC',data_quality_issues:'id DESC',reports:'created_at DESC',audit_logs:'id DESC',predictions:'created_at DESC'}).map(async ([t,order])=>({table:t,rows:(await db.prepare('SELECT * FROM '+t+' ORDER BY '+order+' LIMIT 300').all()).results})));return reply(Object.fromEntries(results.map(r=>[r.table,r.rows])));}
   return reply({error:'Unknown resource'},404);
  }
  if(request.method!=='POST')return reply({error:'Method not allowed'},405);const input=await body(request,env);

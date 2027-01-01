@@ -1,5 +1,19 @@
 # Operating the Exponential Index
 
+## Using the workbench without writing code
+
+The protected workbench now opens on **Start here**, with counts and a three-step routine: check flagged data, review a draft and deliberately release a reviewed report. The main interface uses labeled forms rather than a raw JSON editor.
+
+- **Data checks:** read the plain-language explanation and original source before deciding whether a correction is warranted. The research-spending feed is withheld because values exceed its percentage bounds; do not widen the bounds to suppress the issue.
+- **Review reports:** read saved drafts, record evidence-check notes and confirm the source review before recording approval. The empty state explains that scheduled drafts must first be downloaded from research workflow artifacts and uploaded here. Uploading is a private draft copy, not publication. Recording approval is also separate from the public release workflow.
+- **Sources:** search the catalog, edit details or register a source for review. This does not create or change an automatic data adapter.
+- **Measurements:** define what is measured, the exact units, category, source and physical bounds. Existing metric meanings and units require a new identifier to change.
+- **Import data:** select a measurement, inspect the saved units and bounds, enter a source URL and reuse permission, paste or load two CSV columns (year,value), and explain your verification. The form checks the current private dataset version before saving and preserves earlier versions. Public charts do not update from this private import automatically.
+- **Activity:** inspect human-readable saved actions and registered predictions. Lists show up to 300 records per type, with newest jobs, reports, audit entries and predictions first.
+
+Most days the owner does not need to add sources or import values. Begin with Data checks and review a monthly report when one exists. Workbench data is an imported/staged snapshot, not a live mirror of every scheduled public update. Public release still uses the reviewed repository workflow.
+
+
 ## First-run initialization through the protected admin page
 
 After configuring D1 and the four Access/runtime variables, visit `https://0daynova.cypherionx.workers.dev/exponential-index/admin` and sign in using the allowed Cloudflare account. A new or empty database displays the deployed snapshot ID, date and record counts with an **Initialize research database** button. Clicking it sends an authenticated same-origin POST. It creates the canonical tables and imports the packaged sources, registered metrics, immutable dataset/model/prediction history, publications and existing report approvals. It never generates a report approval or changes the public dashboard.
